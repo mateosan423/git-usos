@@ -15,6 +15,7 @@ También puedes descargar el repo y abrir `index.html` en tu navegador. No neces
 - Un dibujo de qué es una rama
 - Una tarjeta por comando: dibujo, explicación, ejemplo de la vida real, comando y descripción oficial
 - Un buscador
+- Idiomas 🌍: español y alemán (botones arriba a la izquierda). También puedes abrirla directo en un idioma con `?lang=de`
 - Modo oscuro 🌙 (sigue el de tu computador, o lo cambias con el botón de arriba a la derecha)
 - Botón para volver arriba ⬆️
 - Versión para imprimir 🖨️: sin botones ni buscador, con las tarjetas de 2 en 2 y cada sección en su propia hoja. Ideal para el salón de clases.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Git para niños: todos los comandos explicados con dibujos</title>
-<meta name="description" content="Los 160 comandos de Git explicados para niños con dibujos, palabras sencillas y ejemplos de la vida diaria.">
+<title data-i18n="docTitulo">Git para niños: todos los comandos explicados con dibujos</title>
+<meta name="description" data-i18n-attr="content:metaDesc" content="Los 160 comandos de Git explicados para niños con dibujos, palabras sencillas y ejemplos de la vida diaria.">
 <meta name="theme-color" content="#ffd76a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐙</text></svg>">
 <!-- Open Graph: cómo se ve el enlace al compartirlo -->
@@ -100,6 +100,13 @@
   .boton-redondo{font:inherit;font-size:22px;width:48px;height:48px;border-radius:50%;border:3px solid var(--borde);background:var(--card);color:var(--ink);box-shadow:var(--sombra);cursor:pointer;display:grid;place-items:center;padding:0}
   .boton-redondo:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   #tema{position:absolute;top:14px;right:14px}
+  /* Selector de idioma */
+  #idiomas{position:absolute;top:18px;left:14px;display:flex;gap:6px}
+  #idiomas button{font:inherit;font-size:14px;font-weight:bold;color:var(--ink);background:var(--card);border:2px solid var(--borde);border-radius:999px;padding:4px 10px;cursor:pointer;box-shadow:var(--sombra)}
+  #idiomas button[aria-pressed="true"]{background:var(--amarillo);color:#2b2340}
+  #idiomas button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+  @media (max-width:600px){header{padding-top:76px}}
+  @media print{#idiomas{display:none!important}}
   #arriba{position:fixed;right:18px;bottom:18px;z-index:10;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
   #arriba.visible{opacity:1;pointer-events:auto;transform:none}
   @media (prefers-reduced-motion: reduce){#arriba{transition:none}}
@@ -138,48 +145,49 @@
 <body>
 
 <header id="inicio">
-  <button id="tema" class="boton-redondo" type="button" aria-label="Cambiar a modo oscuro" title="Modo oscuro / claro">🌙</button>
-  <h1>🐙 Git explicado para niños</h1>
-  <p>Todos los comandos de la lista oficial de Git, explicados con dibujos y ejemplos de la vida diaria. ¡Si tienes 9 años (o 99), esto es para ti!</p>
+  <div id="idiomas" role="group" aria-label="Idioma / Sprache / Language"></div>
+  <button id="tema" class="boton-redondo" type="button" aria-label="Cambiar a modo oscuro" data-i18n-attr="title:temaTitulo" title="Modo oscuro / claro">🌙</button>
+  <h1 data-i18n="titulo">🐙 Git explicado para niños</h1>
+  <p><span data-i18n="intro">Todos los comandos de la lista oficial de Git, explicados con dibujos y ejemplos de la vida diaria. ¡Si tienes 9 años (o 99), esto es para ti!</span> <b id="total"></b></p>
 </header>
 
 <main>
 
 <!-- ================= INTRO ================= -->
-<h2>🏠 Primero: ¿qué es Git?</h2>
-<p class="sub">Git es como una <b>máquina del tiempo para tus tareas</b>. Cada vez que terminas una parte, le tomas una "foto". Si después algo sale mal, ¡puedes volver a cualquier foto vieja!</p>
+<h2 data-i18n="queEsTitulo">🏠 Primero: ¿qué es Git?</h2>
+<p class="sub" data-i18n="queEsTexto">Git es como una <b>máquina del tiempo para tus tareas</b>. Cada vez que terminas una parte, le tomas una "foto". Si después algo sale mal, ¡puedes volver a cualquier foto vieja!</p>
 
 <div class="caja">
-  <h3 style="margin-top:0">Los 4 lugares de Git</h3>
-  <p class="sub">Imagina que estás haciendo un álbum de dibujos. Tus dibujos viajan por 4 lugares:</p>
-  <svg viewBox="0 0 1000 285" width="100%" role="img" aria-label="Diagrama de los cuatro lugares de Git">
+  <h3 style="margin-top:0" data-i18n="lugaresTitulo">Los 4 lugares de Git</h3>
+  <p class="sub" data-i18n="lugaresTexto">Imagina que estás haciendo un álbum de dibujos. Tus dibujos viajan por 4 lugares:</p>
+  <svg viewBox="0 0 1000 285" width="100%" role="img" aria-label="Diagrama de los cuatro lugares de Git" data-i18n-attr="aria-label:lugaresAria">
     <defs>
       <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2340"/></marker>
     </defs>
     <!-- mesa -->
     <rect x="10" y="40" width="210" height="150" rx="18" fill="#d8f5e6" stroke="#2b2340" stroke-width="3"/>
     <text x="115" y="95" font-size="44" text-anchor="middle">🖍️📄</text>
-    <text x="115" y="135" font-size="19" text-anchor="middle" font-weight="bold">1. Tu mesa</text>
-    <text x="115" y="160" font-size="14" text-anchor="middle">(carpeta de trabajo)</text>
-    <text x="115" y="180" font-size="13" text-anchor="middle">donde dibujas</text>
+    <text x="115" y="135" font-size="19" text-anchor="middle" font-weight="bold" data-i18n="mesa1">1. Tu mesa</text>
+    <text x="115" y="160" font-size="14" text-anchor="middle" data-i18n="mesa2">(carpeta de trabajo)</text>
+    <text x="115" y="180" font-size="13" text-anchor="middle" data-i18n="mesa3">donde dibujas</text>
     <!-- caja -->
     <rect x="270" y="40" width="210" height="150" rx="18" fill="#fff1c7" stroke="#2b2340" stroke-width="3"/>
     <text x="375" y="95" font-size="44" text-anchor="middle">📦</text>
-    <text x="375" y="135" font-size="19" text-anchor="middle" font-weight="bold">2. La cajita</text>
+    <text x="375" y="135" font-size="19" text-anchor="middle" font-weight="bold" data-i18n="caja1">2. La cajita</text>
     <text x="375" y="160" font-size="14" text-anchor="middle">(index / staging)</text>
-    <text x="375" y="180" font-size="13" text-anchor="middle">lo que va en la foto</text>
+    <text x="375" y="180" font-size="13" text-anchor="middle" data-i18n="caja3">lo que va en la foto</text>
     <!-- album -->
     <rect x="530" y="40" width="210" height="150" rx="18" fill="#e4dcff" stroke="#2b2340" stroke-width="3"/>
     <text x="635" y="95" font-size="44" text-anchor="middle">📸📒</text>
-    <text x="635" y="135" font-size="19" text-anchor="middle" font-weight="bold">3. Tu álbum</text>
-    <text x="635" y="160" font-size="14" text-anchor="middle">(repositorio local)</text>
-    <text x="635" y="180" font-size="13" text-anchor="middle">fotos guardadas</text>
+    <text x="635" y="135" font-size="19" text-anchor="middle" font-weight="bold" data-i18n="album1">3. Tu álbum</text>
+    <text x="635" y="160" font-size="14" text-anchor="middle" data-i18n="album2">(repositorio local)</text>
+    <text x="635" y="180" font-size="13" text-anchor="middle" data-i18n="album3">fotos guardadas</text>
     <!-- nube -->
     <rect x="790" y="40" width="200" height="150" rx="18" fill="#dbe9ff" stroke="#2b2340" stroke-width="3"/>
     <text x="890" y="95" font-size="44" text-anchor="middle">☁️🌍</text>
-    <text x="890" y="135" font-size="19" text-anchor="middle" font-weight="bold">4. La nube</text>
-    <text x="890" y="160" font-size="14" text-anchor="middle">(remoto, ej. GitHub)</text>
-    <text x="890" y="180" font-size="13" text-anchor="middle">copia para amigos</text>
+    <text x="890" y="135" font-size="19" text-anchor="middle" font-weight="bold" data-i18n="nube1">4. La nube</text>
+    <text x="890" y="160" font-size="14" text-anchor="middle" data-i18n="nube2">(remoto, ej. GitHub)</text>
+    <text x="890" y="180" font-size="13" text-anchor="middle" data-i18n="nube3">copia para amigos</text>
     <!-- flechas -->
     <line x1="222" y1="70" x2="266" y2="70" stroke="#2b2340" stroke-width="3" marker-end="url(#fl)"/>
     <text x="244" y="30" font-size="15" text-anchor="middle" font-weight="bold">add</text>
@@ -188,21 +196,21 @@
     <line x1="742" y1="70" x2="786" y2="70" stroke="#2b2340" stroke-width="3" marker-end="url(#fl)"/>
     <text x="764" y="30" font-size="15" text-anchor="middle" font-weight="bold">push</text>
     <path d="M890,192 C890,250 115,250 115,194" fill="none" stroke="#4d8af0" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fl)"/>
-    <text x="500" y="278" font-size="15" text-anchor="middle" fill="#4d8af0" font-weight="bold">pull / clone (traer de la nube a tu mesa)</text>
+    <text x="500" y="278" font-size="15" text-anchor="middle" fill="#4d8af0" font-weight="bold" data-i18n="pullTexto">pull / clone (traer de la nube a tu mesa)</text>
   </svg>
 </div>
 
 <div class="caja solo-pantalla">
-  <h3 style="margin-top:0">▶️ Mira un dibujo viajar paso a paso</h3>
+  <h3 style="margin-top:0" data-i18n="pasosTitulo">▶️ Mira un dibujo viajar paso a paso</h3>
   <div class="zona-tabs" id="pasos"></div>
   <p id="pasoTxt"></p>
   <code class="term" id="pasoCmd"></code>
 </div>
 
 <div class="caja">
-  <h3 style="margin-top:0">🌳 ¿Qué es una rama (branch)?</h3>
-  <p class="sub">Es como un <b>camino secreto</b> donde puedes probar ideas sin dañar el camino principal. Si la idea queda bonita, juntas los caminos (merge).</p>
-  <svg viewBox="0 0 1000 200" width="100%" role="img" aria-label="Diagrama de ramas">
+  <h3 style="margin-top:0" data-i18n="ramaTitulo">🌳 ¿Qué es una rama (branch)?</h3>
+  <p class="sub" data-i18n="ramaTexto">Es como un <b>camino secreto</b> donde puedes probar ideas sin dañar el camino principal. Si la idea queda bonita, juntas los caminos (merge).</p>
+  <svg viewBox="0 0 1000 200" width="100%" role="img" aria-label="Diagrama de ramas" data-i18n-attr="aria-label:ramaAria">
     <line x1="60" y1="140" x2="940" y2="140" stroke="#3fbf7f" stroke-width="8" stroke-linecap="round"/>
     <path d="M300,140 C360,60 400,60 460,60 L640,60 C700,60 720,140 780,140" fill="none" stroke="#9b6bff" stroke-width="8" stroke-linecap="round"/>
     <g font-size="30" text-anchor="middle">
@@ -213,40 +221,40 @@
       <circle cx="630" cy="60" r="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="630" y="71">🌈</text>
       <circle cx="780" cy="140" r="26" fill="#ffc53d" stroke="#2b2340" stroke-width="3"/><text x="780" y="151">🤝</text>
     </g>
-    <text x="80" y="185" font-size="17" font-weight="bold" fill="#2b8a5a">main (camino principal)</text>
-    <text x="440" y="22" font-size="17" font-weight="bold" fill="#7a4be0">rama "unicornio" (idea nueva)</text>
-    <text x="780" y="190" font-size="17" text-anchor="middle" font-weight="bold">merge: ¡se juntan!</text>
+    <text x="80" y="185" font-size="17" font-weight="bold" fill="#2b8a5a" data-i18n="ramaMain">main (camino principal)</text>
+    <text x="440" y="22" font-size="17" font-weight="bold" fill="#7a4be0" data-i18n="ramaNueva">rama "unicornio" (idea nueva)</text>
+    <text x="780" y="190" font-size="17" text-anchor="middle" font-weight="bold" data-i18n="ramaMerge">merge: ¡se juntan!</text>
   </svg>
 </div>
 
 <div class="caja">
-  <h3 style="margin-top:0">📖 Cómo leer cada tarjeta</h3>
+  <h3 style="margin-top:0" data-i18n="leerTitulo">📖 Cómo leer cada tarjeta</h3>
   <div class="leyenda">
-    <span class="pill p-verde">🟢 Lo usarás mucho</span>
-    <span class="pill p-amarillo">🟡 A veces</span>
-    <span class="pill p-rojo">🔴 Para expertos o para Git por dentro</span>
+    <span class="pill p-verde" data-i18n="leyendaV">🟢 Lo usarás mucho</span>
+    <span class="pill p-amarillo" data-i18n="leyendaA">🟡 A veces</span>
+    <span class="pill p-rojo" data-i18n="leyendaR">🔴 Para expertos o para Git por dentro</span>
   </div>
-  <p class="sub" style="margin:0">Cada tarjeta tiene: un dibujo 🎨, qué hace en palabras fáciles, un ejemplo de la vida real 🍪, el comando que escribirías 💻 y la descripción oficial en inglés (en gris).</p>
+  <p class="sub" style="margin:0" data-i18n="leerTexto">Cada tarjeta tiene: un dibujo 🎨, qué hace en palabras fáciles, un ejemplo de la vida real 🍪, el comando que escribirías 💻 y la descripción oficial en inglés (en gris).</p>
 </div>
 
 <nav class="indice" id="indice">
-  <input id="buscar" type="search" placeholder="🔎 Busca un comando (ej: commit, rama, borrar...)">
+  <input id="buscar" type="search" data-i18n-attr="placeholder:buscar;aria-label:buscarAria" aria-label="Buscar un comando" placeholder="🔎 Busca un comando (ej: commit, rama, borrar...)">
 </nav>
 
 <div id="secciones"></div>
 
-<h2>📚 Guías extra de la página oficial</h2>
-<p class="sub">La página oficial también tiene "libros" para seguir aprendiendo (en inglés):</p>
+<h2 data-i18n="guiasTitulo">📚 Guías extra de la página oficial</h2>
+<p class="sub" data-i18n="guiasTexto">La página oficial también tiene "libros" para seguir aprendiendo (en inglés):</p>
 <div class="grid" id="guias"></div>
 
 </main>
 
-<footer>
+<footer data-i18n="pie">
   Hecho a partir de la lista oficial de comandos de <a href="https://git-scm.com/docs/git#_git_commands">git-scm.com/docs/git</a>.<br>
   Los ejemplos son simplificados para aprender. Para los detalles exactos escribe <code>git help nombre-del-comando</code>.
 </footer>
 
-<button id="arriba" class="boton-redondo" type="button" aria-label="Volver arriba" title="Volver arriba">⬆️</button>
+<button id="arriba" class="boton-redondo" type="button" aria-label="Volver arriba" data-i18n-attr="aria-label:arriba;title:arriba" title="Volver arriba">⬆️</button>
 
 <script>
 // ===== Modo oscuro / claro =====
@@ -259,7 +267,9 @@ function esOscuro(){ const t = raiz.dataset.theme; return t ? t === 'dark' : osc
 function pintarBotonTema(){
   const osc = esOscuro();
   botonTema.textContent = osc ? '☀️' : '🌙';
-  botonTema.setAttribute('aria-label', osc ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  // tr() viene del motor de idiomas (más abajo); mientras no exista, usa español
+  const t = typeof tr === 'function' ? tr : k => ({temaAClaro:'Cambiar a modo claro', temaAOscuro:'Cambiar a modo oscuro'})[k];
+  botonTema.setAttribute('aria-label', osc ? t('temaAClaro') : t('temaAOscuro'));
 }
 pintarBotonTema();
 botonTema.addEventListener('click', () => {
@@ -279,8 +289,11 @@ botonArriba.addEventListener('click', () => {
 });
 </script>
 
+<!-- Traducciones: cada archivo agrega un idioma a window.I18N -->
+<script src="i18n/de.js"></script>
+
 <script>
-// ===== Animación de pasos =====
+// ===== Animación de pasos (textos en español; las traducciones están en i18n/) =====
 const pasos = [
   ["1. Dibujas", "🖍️ Haces un dibujo nuevo de un dinosaurio en tu mesa. Git lo ve, pero todavía no lo guarda.", "# creas el archivo dinosaurio.png"],
   ["2. A la cajita", "📦 Pones el dibujo en la cajita: \"este sí quiero que salga en la foto\".", "git add dinosaurio.png"],
@@ -288,17 +301,6 @@ const pasos = [
   ["4. A la nube", "☁️ Subes tu álbum a la nube para que tu amiga Sofía lo pueda ver desde su casa.", "git push"],
   ["5. Sofía lo trae", "🏡 Sofía trae las fotos nuevas de la nube a su propia mesa. ¡Ahora ella también ve tu dinosaurio!", "git pull"]
 ];
-const pasosEl = document.getElementById('pasos');
-pasos.forEach((p,i)=>{
-  const b=document.createElement('button'); b.textContent=p[0];
-  b.onclick=()=>mostrarPaso(i); pasosEl.appendChild(b);
-});
-function mostrarPaso(i){
-  [...pasosEl.children].forEach((b,j)=>b.classList.toggle('on',i===j));
-  document.getElementById('pasoTxt').textContent=pasos[i][1];
-  document.getElementById('pasoCmd').textContent=pasos[i][2];
-}
-mostrarPaso(0);
 
 // ===== Datos de comandos =====
 // [nombre, nivel(v/a/r), escena, qué hace, ejemplo, comando, descripción oficial]
@@ -481,41 +483,6 @@ const secciones = [
  ]}
 ];
 
-const niveles = {v:["🟢 Mucho","p-verde"],a:["🟡 A veces","p-amarillo"],r:["🔴 Experto","p-rojo"]};
-const cont = document.getElementById('secciones');
-const indice = document.getElementById('indice');
-const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let total = 0;
-secciones.forEach(sec=>{
-  const a=document.createElement('a'); a.href='#'+sec.id; a.className='pill'; a.textContent=sec.titulo; indice.appendChild(a);
-  const s=document.createElement('section'); s.id=sec.id;
-  s.innerHTML=`<h2>${sec.titulo} <span style="font-size:16px;color:var(--soft)">(${sec.cmds.length})</span></h2><p class="sub">${sec.sub}</p>`;
-  const g=document.createElement('div'); g.className='grid';
-  sec.cmds.forEach(([n,lv,escena,que,ej,cmd,of])=>{
-    total++;
-    const d=document.createElement('article'); d.className='cmd';
-    d.dataset.q=(n+' '+que+' '+ej+' '+of).toLowerCase();
-    d.innerHTML=`<div class="top"><span class="nombre">${esc(n)}</span><span class="nivel ${niveles[lv][1]}">${niveles[lv][0]}</span></div>
-      <div class="escena">${escena}</div>
-      <p class="que">${esc(que)}</p>
-      <p class="ejemplo">🍪 <b>Ejemplo:</b> ${esc(ej)}</p>
-      <code class="term">${esc(cmd)}</code>
-      <p class="oficial">📘 ${esc(of)}</p>`;
-    g.appendChild(d);
-  });
-  s.appendChild(g); cont.appendChild(s);
-});
-document.querySelector('header p').insertAdjacentHTML('beforeend',` <b>(${total} comandos)</b>`);
-
-document.getElementById('buscar').addEventListener('input',e=>{
-  const q=e.target.value.toLowerCase().trim();
-  document.querySelectorAll('section').forEach(s=>{
-    let vis=0;
-    s.querySelectorAll('.cmd').forEach(c=>{const ok=!q||c.dataset.q.includes(q);c.classList.toggle('oculto',!ok);if(ok)vis++;});
-    s.classList.toggle('oculto',vis===0);
-  });
-});
-
 // ===== Guías =====
 const guias=[
  ["gitcore-tutorial","🧑‍🔧","Tutorial de Git por dentro, para programadores."],
@@ -533,10 +500,146 @@ const guias=[
  ["gittutorial-2","🎓🎓","Tutorial de introducción, parte 2."],
  ["gitworkflows","🔄","Formas recomendadas de trabajar con Git."]
 ];
-const gg=document.getElementById('guias');
-guias.forEach(([n,e,t])=>{
-  gg.insertAdjacentHTML('beforeend',`<a class="cmd" style="text-decoration:none;color:inherit" href="https://git-scm.com/docs/${n}" target="_blank" rel="noopener"><div class="top"><span class="nombre">${n}</span></div><div class="escena">${e}</div><p class="que">${t}</p></a>`);
+
+// =====================================================================
+// ===== Idiomas =====
+// El español es el idioma base: sus textos fijos se leen del propio HTML
+// (elementos con data-i18n / data-i18n-attr) y los datos están arriba.
+// Cada archivo i18n/xx.js agrega window.I18N.xx con la misma forma:
+//   { nombre, corto, locale, textos:{clave:html}, js:{...}, pasos:[[botón,texto,comando]],
+//     secciones:{id:[título,subtítulo]}, cmds:{nombre:[qué,ejemplo,comando?,escena?]}, guias:{nombre:texto} }
+// Si falta algo en una traducción, se muestra en español.
+// =====================================================================
+const ES = {
+  nombre:"Español", corto:"ES", locale:"es",
+  textos:{},
+  js:{
+    total:"({n} comandos)", ejemplo:"Ejemplo:",
+    temaAOscuro:"Cambiar a modo oscuro", temaAClaro:"Cambiar a modo claro",
+    niveles:{v:"🟢 Mucho", a:"🟡 A veces", r:"🔴 Experto"}
+  },
+  pasos, guias:{}, secciones:{}, cmds:{}
+};
+document.querySelectorAll('[data-i18n]').forEach(el => ES.textos[el.dataset.i18n] = el.innerHTML);
+document.querySelectorAll('[data-i18n-attr]').forEach(el =>
+  el.dataset.i18nAttr.split(';').forEach(par => { const [atr, clave] = par.split(':'); ES.textos[clave] = el.getAttribute(atr); })
+);
+const IDIOMAS = Object.assign({es: ES}, window.I18N || {});
+let idioma = 'es';
+
+function tr(clave){ const js = IDIOMAS[idioma].js || {}; return clave in js ? js[clave] : ES.js[clave]; }
+function texto(clave){ const t = IDIOMAS[idioma].textos || {}; return clave in t ? t[clave] : ES.textos[clave]; }
+
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clasesNivel = {v:"p-verde", a:"p-amarillo", r:"p-rojo"};
+
+// --- Pasos ---
+const pasosEl = document.getElementById('pasos');
+let pasoActual = 0;
+function pasosIdioma(){ return IDIOMAS[idioma].pasos || pasos; }
+function pintarPasos(){
+  pasosEl.innerHTML = '';
+  pasosIdioma().forEach((p,i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = p[0];
+    b.onclick = () => mostrarPaso(i); pasosEl.appendChild(b);
+  });
+  mostrarPaso(pasoActual);
+}
+function mostrarPaso(i){
+  pasoActual = i;
+  const p = pasosIdioma()[i];
+  [...pasosEl.children].forEach((b,j) => { b.classList.toggle('on', i===j); b.setAttribute('aria-pressed', i===j); });
+  document.getElementById('pasoTxt').textContent = p[1];
+  document.getElementById('pasoCmd').textContent = p[2];
+}
+
+// --- Tarjetas de comandos ---
+const cont = document.getElementById('secciones');
+const indice = document.getElementById('indice');
+const buscar = document.getElementById('buscar');
+function pintarSecciones(){
+  const d = IDIOMAS[idioma];
+  cont.innerHTML = '';
+  indice.querySelectorAll('a').forEach(a => a.remove());
+  let total = 0;
+  secciones.forEach(sec => {
+    const [titulo, sub] = (d.secciones && d.secciones[sec.id]) || [sec.titulo, sec.sub];
+    const a = document.createElement('a'); a.href = '#'+sec.id; a.className = 'pill'; a.textContent = titulo; indice.appendChild(a);
+    const s = document.createElement('section'); s.id = sec.id;
+    s.innerHTML = `<h2>${esc(titulo)} <span style="font-size:16px;color:var(--soft)">(${sec.cmds.length})</span></h2><p class="sub">${esc(sub)}</p>`;
+    const g = document.createElement('div'); g.className = 'grid';
+    sec.cmds.forEach(([n,lv,escena,que,ej,cmd,of]) => {
+      total++;
+      const t = (d.cmds && d.cmds[n]) || [];
+      que = t[0] || que; ej = t[1] || ej; cmd = t[2] || cmd; escena = t[3] || escena;
+      const art = document.createElement('article'); art.className = 'cmd';
+      art.dataset.q = (n+' '+que+' '+ej+' '+of).toLowerCase();
+      art.innerHTML = `<div class="top"><span class="nombre">${esc(n)}</span><span class="nivel ${clasesNivel[lv]}">${esc(tr('niveles')[lv])}</span></div>
+        <div class="escena">${esc(escena)}</div>
+        <p class="que">${esc(que)}</p>
+        <p class="ejemplo">🍪 <b>${esc(tr('ejemplo'))}</b> ${esc(ej)}</p>
+        <code class="term">${esc(cmd)}</code>
+        <p class="oficial">📘 ${esc(of)}</p>`;
+      g.appendChild(art);
+    });
+    s.appendChild(g); cont.appendChild(s);
+  });
+  document.getElementById('total').textContent = tr('total').replace('{n}', total);
+  filtrar();
+}
+
+function filtrar(){
+  const q = buscar.value.toLowerCase().trim();
+  cont.querySelectorAll('section').forEach(s => {
+    let vis = 0;
+    s.querySelectorAll('.cmd').forEach(c => { const ok = !q || c.dataset.q.includes(q); c.classList.toggle('oculto', !ok); if (ok) vis++; });
+    s.classList.toggle('oculto', vis === 0);
+  });
+}
+buscar.addEventListener('input', filtrar);
+
+// --- Guías ---
+const gg = document.getElementById('guias');
+function pintarGuias(){
+  const d = IDIOMAS[idioma];
+  gg.innerHTML = '';
+  guias.forEach(([n,e,t]) => {
+    t = (d.guias && d.guias[n]) || t;
+    gg.insertAdjacentHTML('beforeend',`<a class="cmd" style="text-decoration:none;color:inherit" href="https://git-scm.com/docs/${n}" target="_blank" rel="noopener"><div class="top"><span class="nombre">${esc(n)}</span></div><div class="escena">${e}</div><p class="que">${esc(t)}</p></a>`);
+  });
+}
+
+// --- Botones de idioma ---
+const idiomasEl = document.getElementById('idiomas');
+Object.entries(IDIOMAS).forEach(([cod, d]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.lang = cod; b.lang = d.locale;
+  b.textContent = d.corto; b.title = d.nombre; b.setAttribute('aria-label', d.nombre);
+  b.addEventListener('click', () => cambiarIdioma(cod, true));
+  idiomasEl.appendChild(b);
 });
+
+function cambiarIdioma(cod, guardar){
+  if (!IDIOMAS[cod]) cod = 'es';
+  idioma = cod;
+  raiz.lang = IDIOMAS[cod].locale;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = texto(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el =>
+    el.dataset.i18nAttr.split(';').forEach(par => { const [atr, clave] = par.split(':'); el.setAttribute(atr, texto(clave)); })
+  );
+  idiomasEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === cod));
+  pintarPasos(); pintarSecciones(); pintarGuias(); pintarBotonTema();
+  if (guardar) {
+    try { localStorage.setItem('idioma', cod); } catch(e){}
+    // El enlace de la página guarda el idioma, para poder compartirlo (?lang=de)
+    try { const u = new URL(location.href); if (cod === 'es') u.searchParams.delete('lang'); else u.searchParams.set('lang', cod); history.replaceState(null, '', u); } catch(e){}
+  }
+}
+
+// Idioma inicial: ?lang=xx en el enlace, si no el último elegido, si no español
+let inicial = 'es';
+try { inicial = new URLSearchParams(location.search).get('lang') || localStorage.getItem('idioma') || 'es'; } catch(e){}
+cambiarIdioma(inicial, false);
 </script>
 </body>
 </html>
