@@ -46,7 +46,10 @@ window.I18N.en = {
     guiasTitulo: "📚 Extra guides from the official site",
     guiasTexto: "The official site also has “books” to keep learning:",
     pie: 'Made from the official command list at <a href="https://git-scm.com/docs/git#_git_commands">git-scm.com/docs/git</a>.<br>\n  The examples are simplified for learning. For the exact details, type <code>git help command-name</code>.',
-    arriba: "Back to top"
+    arriba: "Back to top",
+    practicaTitulo: "🎮 Let's practice!",
+    practicaTexto: "Test what you've learned. Choose how hard you want it and earn stars ⭐:",
+    practicaAria: "Difficulty"
   },
 
   js: {
@@ -54,7 +57,22 @@ window.I18N.en = {
     ejemplo: "Example:",
     temaAOscuro: "Switch to dark mode",
     temaAClaro: "Switch to light mode",
-    niveles: { v: "🟢 A lot", a: "🟡 Sometimes", r: "🔴 Expert" }
+    niveles: { v: "🟢 A lot", a: "🟡 Sometimes", r: "🔴 Expert" },
+    dificultades: { facil: "🟢 Easy", media: "🟡 Medium", dificil: "🔴 Hard" },
+    ejNumero: "Exercise {i} of {n}", puntos: "⭐ {p}",
+    eligeAyuda: "Tap the right answer:",
+    escribeAyuda: "Type the command and press Enter:",
+    escribeAqui: "type your command here", escribeAria: "Your command",
+    ordenaAyuda: "Tap the commands in the right order. If you make a mistake, tap a step to take it out.",
+    ordenaVacio: "Your steps will show up here 👇",
+    comprobar: "Check ✅", verPista: "Show hint 💡", borrar: "Start over ↩️",
+    siguiente: "Next ➡️", verResultado: "See my result 🏁",
+    bien: "🎉 Well done!", mal: "🙈 Almost... The right answer is:",
+    vacio: "Type a command first ✏️", sinGit: "Hint: all the commands start with git 😉",
+    final: "You got {p} out of {n} stars ⭐",
+    finalPerfecto: "Perfect! You're a Git expert! 🏆", finalBien: "Great job! Keep practicing 🌟",
+    finalAnimo: "Nice try! Read the cards below and play again 💪",
+    otraVez: "Play again 🔁", siguienteNivel: "Try the {nivel} level ➡️"
   },
 
   pasos: [
@@ -269,5 +287,39 @@ window.I18N.en = {
     "gittutorial": "An introduction to Git.",
     "gittutorial-2": "An introduction to Git, part 2.",
     "gitworkflows": "Recommended ways of working with Git."
+  },
+
+  // Same order as the Spanish exercises in index.html. Only the fields listed here change.
+  ejercicios: {
+    facil: [
+      { p: "You finished your drawing of a cat 🐱 and want to put it in the little box 📦 for the next photo. Which command do you use?", ops: ["git add cat.png", "git commit", "git push"], exp: "`add` puts your changes in the little box. Then `commit` takes the photo." },
+      { p: "You put everything in the little box. Now you want to take the photo 📸 and write a little note.", ops: ["git commit -m \"I drew a cat\"", "git add .", "git clone"], exp: "`commit` takes a photo of what's in the little box and saves it in your album. The note goes after `-m`." },
+      { p: "You want to upload your album to the cloud ☁️ so your friend Sofia can see it.", exp: "`push` pushes your photos up to the cloud." },
+      { p: "Sofia uploaded new drawings to the cloud. You want to bring them to your desk 🏡.", exp: "`pull` pulls the new photos from the cloud down to you." },
+      { p: "You're starting a new project in an empty folder. How do you open a new album 🆕📒?", exp: "`init` creates a new, empty album in your folder. You only use it once per project." },
+      { p: "You want to know how your desk looks: which drawings you changed and which ones are already in the little box 📦.", exp: "`status` is like asking Git: “how's everything going?”. It's the command you'll use the most." },
+      { p: "You want to see the list of all the photos you've taken, like a diary 📜.", exp: "`log` shows all the photos in the album, from newest to oldest." },
+      { p: "Sofia has an album in the cloud and you want a full copy on your computer 💻.", exp: "`clone` photocopies the whole album from the cloud, with all its photos." }
+    ],
+    media: [
+      { p: "Put the drawing `cat.png` in the little box 📦.", sol: "git add cat.png", pista: "Start with `git add` and then type the file name.", exp: "`git add cat.png` puts only that drawing in the little box." },
+      { p: "Take the photo 📸 with the note \"I drew a cat\".", sol: "git commit -m \"I drew a cat\"", pista: "Type `git commit -m` and then your note in quotes.", exp: "`-m` means “message”: it's the photo's note. It always goes in quotes." },
+      { p: "Create a new path 🌿 called `unicorn` (just create it, don't switch to it).", sol: "git branch unicorn", pista: "In Git, a path is called a branch.", exp: "`git branch unicorn` creates the path, but you stay on the path you were on." },
+      { p: "Switch to the `unicorn` path 🦄.", sol: "git switch unicorn", r: ["git switch unicorn", "git checkout unicorn"], pista: "The word you need is switch.", exp: "`switch` takes you to another path. People used to use `git checkout unicorn`, which also works." },
+      { p: "You're on the `main` path. Join the `unicorn` path into `main` 🤝.", sol: "git merge unicorn", pista: "In Git, joining is called merge.", exp: "`git merge unicorn` brings the photos from the unicorn path into the path you're on." },
+      { p: "Put ALL the changes on your desk into the little box at once.", pista: "Use `git add` with a dot at the end. The dot means “everything in this folder”.", exp: "`git add .` puts everything that changed in your folder into the little box." },
+      { p: "Ask Git how your desk looks 🔍.", pista: "The word you need is status.", exp: "`git status` tells you what changed, what's in the little box and which path you're on." },
+      { p: "Make a copy of Sofia's album. Its address is `https://github.com/sofia/album.git`", pista: "Type `git clone` and then the address.", exp: "`git clone` plus the address: that's how you bring the whole album from the cloud." }
+    ],
+    dificil: [
+      { p: "Start a new project and save your first drawing in the album.", pasos: ["git init", "git add drawing.png", "git commit -m \"My first drawing\""], exp: "First you open the album (`init`), then you put the drawing in the little box (`add`) and finally you take the photo (`commit`)." },
+      { p: "Get Sofia's new work, save your drawing of the sun ☀️ and upload it to the cloud.", pasos: ["git pull", "git add sun.png", "git commit -m \"I drew a sun\"", "git push"], exp: "It's a good idea to `pull` before you start, so you have Sofia's latest work. At the end, `push` uploads your photo." },
+      { p: "Try out an idea on a new path and then join it into `main`.", pasos: ["git switch -c unicorn", "git add unicorn.png", "git commit -m \"Added a unicorn\"", "git switch main", "git merge unicorn"], exp: "You create the path and switch to it (`switch -c`), take the photo, go back to `main` and join the paths (`merge`)." },
+      { p: "Create the `rainbow` path 🌈 and switch to it, all with a single command.", sol: "git switch -c rainbow", r: ["git switch -c rainbow", "git switch --create rainbow", "git checkout -b rainbow"], pista: "Use `git switch` with the `-c` option (for “create”).", exp: "`-c` means “create”. People used to do it with `git checkout -b rainbow`." },
+      { p: "Oops! You put `secret.txt` in the little box by mistake. Take it out of the box, but don't delete it from your desk.", sol: "git restore --staged secret.txt", r: ["git restore --staged secret.txt", "git restore -S secret.txt", "git reset secret.txt", "git reset -- secret.txt", "git reset HEAD secret.txt", "git reset HEAD -- secret.txt"], pista: "Use `git restore` with the `--staged` option (staged means the little box).", exp: "`restore --staged` takes the file out of the little box. Your file stays on the desk, unchanged." },
+      { p: "You're called for dinner 🍝 and your drawing is half done. Hide it in a secret drawer to finish later, without taking a photo.", pista: "In Git, hiding something away is called stash.", exp: "`git stash` hides your changes in a drawer and leaves your desk clean." },
+      { p: "You're back from dinner. Take your drawing out of the secret drawer so you can keep drawing.", pista: "Type `git stash` and then pop, like when something jumps out: pop!", exp: "`git stash pop` takes your changes out of the drawer and puts them back on your desk." },
+      { p: "Photo `a1b2c3` had a mistake 🐛. Create a new photo that undoes it, without deleting anything from history.", pista: "The word you need is revert.", exp: "`git revert` doesn't delete the old photo: it takes a new photo that does the opposite. That way the history stays complete." }
+    ]
   }
 };

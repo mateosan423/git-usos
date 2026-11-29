@@ -46,7 +46,10 @@ window.I18N.de = {
     guiasTitulo: "📚 Extra-Anleitungen von der offiziellen Seite",
     guiasTexto: "Die offizielle Seite hat auch „Bücher“, um weiterzulernen (auf Englisch):",
     pie: 'Erstellt nach der offiziellen Befehlsliste von <a href="https://git-scm.com/docs/git#_git_commands">git-scm.com/docs/git</a>.<br>\n  Die Beispiele sind zum Lernen vereinfacht. Für die genauen Details tippe <code>git help befehlsname</code>.',
-    arriba: "Nach oben"
+    arriba: "Nach oben",
+    practicaTitulo: "🎮 Jetzt wird geübt!",
+    practicaTexto: "Teste, was du gelernt hast. Wähle, wie schwer es sein soll, und sammle Sterne ⭐:",
+    practicaAria: "Schwierigkeit"
   },
 
   js: {
@@ -54,7 +57,22 @@ window.I18N.de = {
     ejemplo: "Beispiel:",
     temaAOscuro: "Zum dunklen Modus wechseln",
     temaAClaro: "Zum hellen Modus wechseln",
-    niveles: { v: "🟢 Oft", a: "🟡 Manchmal", r: "🔴 Profi" }
+    niveles: { v: "🟢 Oft", a: "🟡 Manchmal", r: "🔴 Profi" },
+    dificultades: { facil: "🟢 Leicht", media: "🟡 Mittel", dificil: "🔴 Schwer" },
+    ejNumero: "Aufgabe {i} von {n}", puntos: "⭐ {p}",
+    eligeAyuda: "Tippe auf die richtige Antwort:",
+    escribeAyuda: "Tippe den Befehl ein und drücke Enter:",
+    escribeAqui: "tippe hier deinen Befehl", escribeAria: "Dein Befehl",
+    ordenaAyuda: "Tippe die Befehle in der richtigen Reihenfolge an. Wenn du dich vertust, tippe auf einen Schritt, um ihn wieder herauszunehmen.",
+    ordenaVacio: "Hier erscheinen deine Schritte 👇",
+    comprobar: "Prüfen ✅", verPista: "Tipp anzeigen 💡", borrar: "Von vorne ↩️",
+    siguiente: "Weiter ➡️", verResultado: "Mein Ergebnis 🏁",
+    bien: "🎉 Super gemacht!", mal: "🙈 Fast ... Die richtige Antwort ist:",
+    vacio: "Tippe zuerst einen Befehl ein ✏️", sinGit: "Tipp: Alle Befehle fangen mit git an 😉",
+    final: "Du hast {p} von {n} Sternen ⭐",
+    finalPerfecto: "Perfekt! Du bist ein Git-Profi! 🏆", finalBien: "Sehr gut gemacht! Übe weiter 🌟",
+    finalAnimo: "Guter Versuch! Lies die Karten weiter unten und spiel noch einmal 💪",
+    otraVez: "Noch einmal spielen 🔁", siguienteNivel: "Stufe {nivel} ausprobieren ➡️"
   },
 
   pasos: [
@@ -269,5 +287,39 @@ window.I18N.de = {
     "gittutorial": "Einführung in Git.",
     "gittutorial-2": "Einführung in Git, Teil 2.",
     "gitworkflows": "Empfohlene Arten, mit Git zu arbeiten."
+  },
+
+  // Gleiche Reihenfolge wie die spanischen Aufgaben in index.html. Nur die Felder hier ändern sich.
+  ejercicios: {
+    facil: [
+      { p: "Du hast deine Katze 🐱 fertig gemalt und willst sie für das nächste Foto ins Kistchen 📦 legen. Welchen Befehl benutzt du?", ops: ["git add katze.png", "git commit", "git push"], exp: "`add` legt deine Änderungen ins Kistchen. Danach macht `commit` das Foto." },
+      { p: "Du hast alles ins Kistchen gelegt. Jetzt willst du das Foto 📸 machen und einen Zettel dazuschreiben.", ops: ["git commit -m \"Eine Katze gemalt\"", "git add .", "git clone"], exp: "`commit` macht ein Foto von dem, was im Kistchen liegt, und speichert es in deinem Album. Der Zettel kommt nach `-m`." },
+      { p: "Du willst dein Album in die Wolke ☁️ hochladen, damit deine Freundin Sofia es sehen kann.", exp: "`push` heißt „schieben“: Es schiebt deine Fotos hoch in die Wolke." },
+      { p: "Sofia hat neue Zeichnungen in die Wolke geladen. Du willst sie auf deinen Tisch 🏡 holen.", exp: "`pull` heißt „ziehen“: Es zieht die neuen Fotos aus der Wolke zu dir." },
+      { p: "Du fängst ein neues Projekt in einem leeren Ordner an. Womit öffnest du ein neues Album 🆕📒?", exp: "`init` legt in deinem Ordner ein neues, leeres Album an. Das brauchst du nur einmal pro Projekt." },
+      { p: "Du willst wissen, wie es auf deinem Tisch aussieht: Welche Zeichnungen hast du geändert und welche liegen schon im Kistchen 📦?", exp: "`status` ist, als würdest du Git fragen: „Wie läuft’s?“. Diesen Befehl wirst du am meisten benutzen." },
+      { p: "Du willst die Liste aller Fotos sehen, die du gemacht hast, wie ein Tagebuch 📜.", exp: "`log` zeigt alle Fotos im Album, vom neuesten bis zum ältesten." },
+      { p: "Sofia hat ein Album in der Wolke und du willst eine komplette Kopie auf deinem Computer 💻.", exp: "`clone` kopiert das ganze Album aus der Wolke, mit allen Fotos." }
+    ],
+    media: [
+      { p: "Leg die Zeichnung `katze.png` ins Kistchen 📦.", sol: "git add katze.png", pista: "Fang mit `git add` an und tippe dann den Dateinamen.", exp: "`git add katze.png` legt nur diese Zeichnung ins Kistchen." },
+      { p: "Mach das Foto 📸 mit dem Zettel „Eine Katze gemalt“.", sol: "git commit -m \"Eine Katze gemalt\"", pista: "Tippe `git commit -m` und dann deinen Zettel in Anführungszeichen.", exp: "`-m` steht für „Message“ (Nachricht): Das ist der Zettel zum Foto. Er steht immer in Anführungszeichen." },
+      { p: "Leg einen neuen Weg 🌿 namens `einhorn` an (nur anlegen, nicht hinwechseln).", sol: "git branch einhorn", pista: "Ein Weg heißt bei Git branch.", exp: "`git branch einhorn` legt den Weg an, aber du bleibst auf dem Weg, auf dem du warst." },
+      { p: "Wechsle auf den Weg `einhorn` 🦄.", sol: "git switch einhorn", r: ["git switch einhorn", "git checkout einhorn"], pista: "„Wechseln“ heißt auf Englisch switch.", exp: "`switch` bringt dich auf einen anderen Weg. Früher hat man `git checkout einhorn` benutzt, das geht auch." },
+      { p: "Du bist auf dem Weg `main`. Verbinde den Weg `einhorn` mit `main` 🤝.", sol: "git merge einhorn", pista: "„Verbinden“ heißt bei Git merge.", exp: "`git merge einhorn` holt die Fotos vom Weg einhorn auf den Weg, auf dem du bist." },
+      { p: "Leg ALLE Änderungen von deinem Tisch auf einmal ins Kistchen.", pista: "Benutze `git add` mit einem Punkt am Ende. Der Punkt bedeutet „alles in diesem Ordner“.", exp: "`git add .` legt alles, was sich in deinem Ordner geändert hat, ins Kistchen." },
+      { p: "Frag Git, wie es auf deinem Tisch aussieht 🔍.", pista: "„Zustand“ heißt auf Englisch status.", exp: "`git status` sagt dir, was sich geändert hat, was im Kistchen liegt und auf welchem Weg du bist." },
+      { p: "Mach eine Kopie von Sofias Album. Die Adresse ist `https://github.com/sofia/album.git`", pista: "Tippe `git clone` und dann die Adresse.", exp: "`git clone` und die Adresse: So holst du das ganze Album aus der Wolke." }
+    ],
+    dificil: [
+      { p: "Fang ein neues Projekt an und speichere deine erste Zeichnung im Album.", pasos: ["git init", "git add zeichnung.png", "git commit -m \"Meine erste Zeichnung\""], exp: "Zuerst öffnest du das Album (`init`), dann legst du die Zeichnung ins Kistchen (`add`) und zum Schluss machst du das Foto (`commit`)." },
+      { p: "Hol Sofias Neuigkeiten, speichere deine Zeichnung von der Sonne ☀️ und lade sie in die Wolke hoch.", pasos: ["git pull", "git add sonne.png", "git commit -m \"Eine Sonne gemalt\"", "git push"], exp: "Es ist gut, vor dem Arbeiten `pull` zu machen, damit du Sofias neueste Sachen hast. Zum Schluss lädt `push` dein Foto hoch." },
+      { p: "Probier eine Idee auf einem neuen Weg aus und verbinde sie danach mit `main`.", pasos: ["git switch -c einhorn", "git add einhorn.png", "git commit -m \"Ein Einhorn hinzugefügt\"", "git switch main", "git merge einhorn"], exp: "Du legst den Weg an und wechselst hin (`switch -c`), machst das Foto, gehst zurück zu `main` und verbindest die Wege (`merge`)." },
+      { p: "Leg den Weg `regenbogen` 🌈 an und wechsle hin, alles mit einem einzigen Befehl.", sol: "git switch -c regenbogen", r: ["git switch -c regenbogen", "git switch --create regenbogen", "git checkout -b regenbogen"], pista: "Benutze `git switch` mit der Option `-c` (von „create“, anlegen).", exp: "`-c` heißt „anlegen“. Früher hat man das mit `git checkout -b regenbogen` gemacht." },
+      { p: "Hoppla! Du hast `geheim.txt` aus Versehen ins Kistchen gelegt. Nimm es aus dem Kistchen, aber lösche es nicht von deinem Tisch.", sol: "git restore --staged geheim.txt", r: ["git restore --staged geheim.txt", "git restore -S geheim.txt", "git reset geheim.txt", "git reset -- geheim.txt", "git reset HEAD geheim.txt", "git reset HEAD -- geheim.txt"], pista: "Benutze `git restore` mit der Option `--staged` (staged ist das Kistchen).", exp: "`restore --staged` nimmt die Datei aus dem Kistchen. Deine Datei bleibt unverändert auf dem Tisch." },
+      { p: "Du wirst zum Essen 🍝 gerufen und deine Zeichnung ist erst halb fertig. Versteck sie in einer Geheimschublade, um später weiterzumachen, ohne ein Foto zu machen.", pista: "„Verstecken“ heißt bei Git stash.", exp: "`git stash` versteckt deine Änderungen in einer Schublade und räumt deinen Tisch auf." },
+      { p: "Du bist vom Essen zurück. Hol deine Zeichnung aus der Geheimschublade, damit du weitermalen kannst.", pista: "Tippe `git stash` und dann pop, wie wenn etwas herausspringt: pop!", exp: "`git stash pop` holt deine Änderungen aus der Schublade und legt sie wieder auf deinen Tisch." },
+      { p: "Das Foto `a1b2c3` hatte einen Fehler 🐛. Mach ein neues Foto, das ihn rückgängig macht, ohne etwas aus der Geschichte zu löschen.", pista: "„Rückgängig machen“ heißt bei Git revert.", exp: "`git revert` löscht das alte Foto nicht: Es macht ein neues Foto, das genau das Gegenteil tut. So bleibt die Geschichte vollständig." }
+    ]
   }
 };
