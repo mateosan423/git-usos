@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git para niños: todos los comandos explicados con dibujos</title>
+<style>
+  :root{
+    --bg:#fff9ef; --ink:#2b2340; --soft:#6b6385; --card:#ffffff;
+    --verde:#3fbf7f; --amarillo:#ffc53d; --rojo:#ff6b6b; --azul:#4d8af0; --morado:#9b6bff;
+    --sombra:0 4px 0 rgba(43,35,64,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Comic Sans MS","Comic Neue","Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(135deg,#ffd76a,#ff9f6b);padding:40px 20px 30px;text-align:center;border-bottom:4px solid var(--ink)}
+  header h1{margin:0;font-size:clamp(28px,5vw,48px)}
+  header p{margin:10px auto 0;max-width:700px;font-size:18px}
+  main{max-width:1150px;margin:0 auto;padding:20px}
+  h2{font-size:30px;margin:40px 0 6px}
+  h3{font-size:22px;margin:28px 0 4px}
+  .sub{color:var(--soft);margin:0 0 16px}
+  .caja{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:20px;box-shadow:var(--sombra);margin:16px 0}
+  svg text{font-family:inherit}
+  .leyenda{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+  .pill{border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;background:#fff}
+  .p-verde{background:#d8f5e6}.p-amarillo{background:#fff1c7}.p-rojo{background:#ffe0e0}
+  nav.indice{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px dashed #e3d7bf;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  nav.indice a{text-decoration:none;color:var(--ink);font-size:14px}
+  #buscar{flex:1;min-width:200px;font:inherit;font-size:16px;padding:8px 14px;border:3px solid var(--ink);border-radius:999px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+  .cmd{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:8px}
+  .cmd .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cmd .nombre{font-family:Consolas,"Courier New",monospace;font-weight:bold;font-size:18px;background:#2b2340;color:#fff;padding:2px 10px;border-radius:8px}
+  .nivel{font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .escena{font-size:30px;text-align:center;background:#f4f0ff;border-radius:12px;padding:8px 4px;letter-spacing:2px}
+  .que{margin:0;font-size:15px}
+  .ejemplo{margin:0;font-size:14px;background:#fff7e0;border-left:5px solid var(--amarillo);padding:6px 10px;border-radius:6px}
+  .oficial{margin:0;font-size:12px;color:var(--soft)}
+  code.term{display:block;font-family:Consolas,"Courier New",monospace;font-size:13px;background:#1e1a2e;color:#9ff5c1;padding:6px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+  .zona-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .zona-tabs button{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;background:#fff;cursor:pointer;box-shadow:var(--sombra)}
+  .zona-tabs button.on{background:var(--amarillo)}
+  #pasoTxt{font-size:17px;min-height:52px}
+  section{scroll-margin-top:170px}
+  .oculto{display:none!important}
+  footer{text-align:center;color:var(--soft);padding:30px 20px 50px;font-size:14px}
+  .cuento{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cuento div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px;text-align:center}
+  .cuento .big{font-size:40px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐙 Git explicado para niños</h1>
+  <p>Todos los comandos de la lista oficial de Git, explicados con dibujos y ejemplos de la vida diaria. ¡Si tienes 9 años (o 99), esto es para ti!</p>
+</header>
+
+<main>
+
+<!-- ================= INTRO ================= -->
+<h2>🏠 Primero: ¿qué es Git?</h2>
+<p class="sub">Git es como una <b>máquina del tiempo para tus tareas</b>. Cada vez que terminas una parte, le tomas una "foto". Si después algo sale mal, ¡puedes volver a cualquier foto vieja!</p>
+
+<div class="caja">
+  <h3 style="margin-top:0">Los 4 lugares de Git</h3>
+  <p class="sub">Imagina que estás haciendo un álbum de dibujos. Tus dibujos viajan por 4 lugares:</p>
+  <svg viewBox="0 0 1000 285" width="100%" role="img" aria-label="Diagrama de los cuatro lugares de Git">
+    <defs>
+      <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2340"/></marker>
+    </defs>
+    <!-- mesa -->
+    <rect x="10" y="40" width="210" height="150" rx="18" fill="#d8f5e6" stroke="#2b2340" stroke-width="3"/>
+    <text x="115" y="95" font-size="44" text-anchor="middle">🖍️📄</text>
+    <text x="115" y="135" font-size="19" text-anchor="middle" font-weight="bold">1. Tu mesa</text>
+    <text x="115" y="160" font-size="14" text-anchor="middle">(carpeta de trabajo)</text>
+    <text x="115" y="180" font-size="13" text-anchor="middle">donde dibujas</text>
+    <!-- caja -->
+    <rect x="270" y="40" width="210" height="150" rx="18" fill="#fff1c7" stroke="#2b2340" stroke-width="3"/>
+    <text x="375" y="95" font-size="44" text-anchor="middle">📦</text>
+    <text x="375" y="135" font-size="19" text-anchor="middle" font-weight="bold">2. La cajita</text>
+    <text x="375" y="160" font-size="14" text-anchor="middle">(index / staging)</text>
+    <text x="375" y="180" font-size="13" text-anchor="middle">lo que va en la foto</text>
+    <!-- album -->
+    <rect x="530" y="40" width="210" height="150" rx="18" fill="#e4dcff" stroke="#2b2340" stroke-width="3"/>
+    <text x="635" y="95" font-size="44" text-anchor="middle">📸📒</text>
+    <text x="635" y="135" font-size="19" text-anchor="middle" font-weight="bold">3. Tu álbum</text>
+    <text x="635" y="160" font-size="14" text-anchor="middle">(repositorio local)</text>
+    <text x="635" y="180" font-size="13" text-anchor="middle">fotos guardadas</text>
+    <!-- nube -->
+    <rect x="790" y="40" width="200" height="150" rx="18" fill="#dbe9ff" stroke="#2b2340" stroke-width="3"/>
+    <text x="890" y="95" font-size="44" text-anchor="middle">☁️🌍</text>
+    <text x="890" y="135" font-size="19" text-anchor="middle" font-weight="bold">4. La nube</text>
+    <text x="890" y="160" font-size="14" text-anchor="middle">(remoto, ej. GitHub)</text>
+    <text x="890" y="180" font-size="13" text-anchor="middle">copia para amigos</text>
+    <!-- flechas -->
+    <line x1="222" y1="70" x2="266" y2="70" stroke="#2b2340" stroke-width="3" marker-end="url(#fl)"/>
+    <text x="244" y="30" font-size="15" text-anchor="middle" font-weight="bold">add</text>
+    <line x1="482" y1="70" x2="526" y2="70" stroke="#2b2340" stroke-width="3" marker-end="url(#fl)"/>
+    <text x="504" y="30" font-size="15" text-anchor="middle" font-weight="bold">commit</text>
+    <line x1="742" y1="70" x2="786" y2="70" stroke="#2b2340" stroke-width="3" marker-end="url(#fl)"/>
+    <text x="764" y="30" font-size="15" text-anchor="middle" font-weight="bold">push</text>
+    <path d="M890,192 C890,250 115,250 115,194" fill="none" stroke="#4d8af0" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#fl)"/>
+    <text x="500" y="278" font-size="15" text-anchor="middle" fill="#4d8af0" font-weight="bold">pull / clone (traer de la nube a tu mesa)</text>
+  </svg>
+</div>
+
+<div class="caja">
+  <h3 style="margin-top:0">▶️ Mira un dibujo viajar paso a paso</h3>
+  <div class="zona-tabs" id="pasos"></div>
+  <p id="pasoTxt"></p>
+  <code class="term" id="pasoCmd"></code>
+</div>
+
+<div class="caja">
+  <h3 style="margin-top:0">🌳 ¿Qué es una rama (branch)?</h3>
+  <p class="sub">Es como un <b>camino secreto</b> donde puedes probar ideas sin dañar el camino principal. Si la idea queda bonita, juntas los caminos (merge).</p>
+  <svg viewBox="0 0 1000 200" width="100%" role="img" aria-label="Diagrama de ramas">
+    <line x1="60" y1="140" x2="940" y2="140" stroke="#3fbf7f" stroke-width="8" stroke-linecap="round"/>
+    <path d="M300,140 C360,60 400,60 460,60 L640,60 C700,60 720,140 780,140" fill="none" stroke="#9b6bff" stroke-width="8" stroke-linecap="round"/>
+    <g font-size="30" text-anchor="middle">
+      <circle cx="120" cy="140" r="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="120" y="151">📸</text>
+      <circle cx="300" cy="140" r="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="300" y="151">📸</text>
+      <circle cx="560" cy="140" r="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="560" y="151">📸</text>
+      <circle cx="470" cy="60" r="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="470" y="71">🦄</text>
+      <circle cx="630" cy="60" r="22" fill="#fff" stroke="#2b2340" stroke-width="3"/><text x="630" y="71">🌈</text>
+      <circle cx="780" cy="140" r="26" fill="#ffc53d" stroke="#2b2340" stroke-width="3"/><text x="780" y="151">🤝</text>
+    </g>
+    <text x="80" y="185" font-size="17" font-weight="bold" fill="#2b8a5a">main (camino principal)</text>
+    <text x="440" y="22" font-size="17" font-weight="bold" fill="#7a4be0">rama "unicornio" (idea nueva)</text>
+    <text x="780" y="190" font-size="17" text-anchor="middle" font-weight="bold">merge: ¡se juntan!</text>
+  </svg>
+</div>
+
+<div class="caja">
+  <h3 style="margin-top:0">📖 Cómo leer cada tarjeta</h3>
+  <div class="leyenda">
+    <span class="pill p-verde">🟢 Lo usarás mucho</span>
+    <span class="pill p-amarillo">🟡 A veces</span>
+    <span class="pill p-rojo">🔴 Para expertos o para Git por dentro</span>
+  </div>
+  <p class="sub" style="margin:0">Cada tarjeta tiene: un dibujo 🎨, qué hace en palabras fáciles, un ejemplo de la vida real 🍪, el comando que escribirías 💻 y la descripción oficial en inglés (en gris).</p>
+</div>
+
+<nav class="indice" id="indice">
+  <input id="buscar" type="search" placeholder="🔎 Busca un comando (ej: commit, rama, borrar...)">
+</nav>
+
+<div id="secciones"></div>
+
+<h2>📚 Guías extra de la página oficial</h2>
+<p class="sub">La página oficial también tiene "libros" para seguir aprendiendo (en inglés):</p>
+<div class="grid" id="guias"></div>
+
+</main>
+
+<footer>
+  Hecho a partir de la lista oficial de comandos de <a href="https://git-scm.com/docs/git#_git_commands">git-scm.com/docs/git</a>.<br>
+  Los ejemplos son simplificados para aprender. Para los detalles exactos escribe <code>git help nombre-del-comando</code>.
+</footer>
+
+<script>
+// ===== Animación de pasos =====
+const pasos = [
+  ["1. Dibujas", "🖍️ Haces un dibujo nuevo de un dinosaurio en tu mesa. Git lo ve, pero todavía no lo guarda.", "# creas el archivo dinosaurio.png"],
+  ["2. A la cajita", "📦 Pones el dibujo en la cajita: \"este sí quiero que salga en la foto\".", "git add dinosaurio.png"],
+  ["3. ¡Foto!", "📸 Tomas la foto y le escribes una notita: \"Agregué mi dinosaurio\". Ya quedó guardada en tu álbum para siempre.", "git commit -m \"Agregué mi dinosaurio\""],
+  ["4. A la nube", "☁️ Subes tu álbum a la nube para que tu amiga Sofía lo pueda ver desde su casa.", "git push"],
+  ["5. Sofía lo trae", "🏡 Sofía trae las fotos nuevas de la nube a su propia mesa. ¡Ahora ella también ve tu dinosaurio!", "git pull"]
+];
+const pasosEl = document.getElementById('pasos');
+pasos.forEach((p,i)=>{
+  const b=document.createElement('button'); b.textContent=p[0];
+  b.onclick=()=>mostrarPaso(i); pasosEl.appendChild(b);
+});
+function mostrarPaso(i){
+  [...pasosEl.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+  document.getElementById('pasoTxt').textContent=pasos[i][1];
+  document.getElementById('pasoCmd').textContent=pasos[i][2];
+}
+mostrarPaso(0);
+
+// ===== Datos de comandos =====
+// [nombre, nivel(v/a/r), escena, qué hace, ejemplo, comando, descripción oficial]
+const secciones = [
+ {id:"principales", titulo:"⭐ Comandos principales", sub:"Los que más se usan todos los días. ¡Empieza por aquí!", cmds:[
+  ["add","v","🖍️📄 ➜ 📦","Pone tus cambios en la cajita para la próxima foto.","Terminaste tu dibujo de un gato y dices: \"este sí va en el álbum\".","git add gato.png","Add file contents to the index"],
+  ["am","r","📬✉️ ➜ 📒","Lee cartas (correos) que traen cambios y los pega en tu álbum.","Tu primo te manda por correo cómo arreglar tu dibujo, y Git lo copia solito.","git am cartas.mbox","Apply a series of patches from a mailbox"],
+  ["archive","a","📒 ➜ 🗜️🎁","Empaca una foto de tu proyecto en un archivo zip para regalarlo.","Quieres darle a tu abuela todos tus dibujos en un solo paquete.","git archive -o regalo.zip HEAD","Create an archive of files from a named tree"],
+  ["backfill","r","🧩❓ ➜ 🧩✅","Descarga las piezas que faltaban cuando copiaste solo una parte.","Armaste un rompecabezas con pocas piezas y ahora pides las que faltan.","git backfill","Download missing objects in a partial clone"],
+  ["bisect","a","📸📸📸📸 ➜ 🔍🐛","Busca en qué foto apareció un error, partiendo la lista a la mitad una y otra vez.","Tu Lego se cayó. Revisas la foto del medio: ¿ya estaba roto? Así hasta encontrar el momento exacto.","git bisect start\ngit bisect bad\ngit bisect good v1.0","Use binary search to find the commit that introduced a bug"],
+  ["branch","v","🌳 ➜ 🌿🌿","Muestra, crea o borra caminos (ramas) para probar ideas.","Creas el camino \"castillo-rosa\" para probar colores sin dañar tu castillo original.","git branch castillo-rosa","List, create, or delete branches"],
+  ["bundle","r","📒 ➜ 🎒","Mete todo el álbum en una mochila (un archivo) para llevarlo sin internet.","Llevas tu proyecto en una memoria USB a la casa de un amigo sin wifi.","git bundle create mochila.bundle --all","Move objects and refs by archive"],
+  ["checkout","a","🌿 🔄 🌿","Cambia de camino o recupera un archivo como estaba antes (comando viejito, hoy se usan switch y restore).","Pasas del camino \"castillo-rosa\" al camino principal.","git checkout main","Switch branches or restore working tree files"],
+  ["cherry-pick","a","🍒📸 ➜ 🌿","Toma una sola foto de otro camino y la copia en el tuyo.","Tu hermano dibujó un sol precioso en su rama. Tú copias solo el sol.","git cherry-pick a1b2c3","Apply the changes introduced by some existing commits"],
+  ["citool","a","🖱️🪟 ➜ 📸","Abre una ventanita con botones para tomar la foto sin escribir comandos.","En vez de escribir, haces clic en botones grandes.","git citool","Graphical alternative to git-commit"],
+  ["clean","a","🧹🗑️","Barre de tu mesa los papeles que Git no conoce (¡se borran de verdad!).","Tiras los papelitos sueltos que nunca guardaste. Mira primero con -n.","git clean -n\ngit clean -f","Remove untracked files from the working tree"],
+  ["clone","v","☁️📒 ➜ 💻📒","Hace una copia completa de un proyecto de la nube en tu computador.","Fotocopias todo el álbum de Sofía para tenerlo en tu casa.","git clone https://github.com/sofia/album.git","Clone a repository into a new directory"],
+  ["commit","v","📦 ➜ 📸📒","Toma la foto de lo que hay en la cajita y la guarda en el álbum con una nota.","\"Le puse ojos al robot\" queda guardado para siempre.","git commit -m \"Le puse ojos al robot\"","Record changes to the repository"],
+  ["describe","a","📸 ➜ 🏷️","Le da a una foto un nombre fácil, según la etiqueta más cercana.","\"Es la foto que viene 3 pasos después de la versión 1\" (v1.0-3).","git describe","Give an object a human readable name based on an available ref"],
+  ["diff","v","🖼️ 🆚 🖼️","Muestra qué cambió entre dos versiones, como el juego de encontrar diferencias.","Ves que el árbol ahora tiene manzanas 🍎 y antes no.","git diff","Show changes between commits, commit and working tree, etc"],
+  ["fetch","v","☁️ ➜ 📬","Trae las novedades de la nube, pero todavía no las mezcla con tu trabajo.","Revisas el buzón y ves las cartas, pero no las abres aún.","git fetch","Download objects and refs from another repository"],
+  ["format-patch","r","📸 ➜ ✉️","Convierte tus fotos en cartas listas para mandar por correo.","Le mandas a tu profe tus cambios en cartas numeradas.","git format-patch -3","Prepare patches for e-mail submission"],
+  ["gc","a","🧹📒✨","Limpia y ordena el álbum por dentro para que ocupe menos espacio.","Como ordenar tu cuarto: todo sigue ahí, pero más bonito.","git gc","Cleanup unnecessary files and optimize the local repository"],
+  ["grep","v","🔍📄📄📄","Busca una palabra dentro de todos tus archivos.","¿En qué cuento escribí la palabra \"dragón\"?","git grep dragón","Print lines matching a pattern"],
+  ["gui","a","🪟🖱️","Abre un programa con ventanas para usar Git con clics.","Como un control remoto de Git.","git gui","A portable graphical interface to Git"],
+  ["history","r","⏳✏️","(Experimental) Reescribe fotos viejas del álbum.","Arreglas la nota de una foto de la semana pasada. ¡Úsalo con cuidado!","git history","EXPERIMENTAL: Rewrite history"],
+  ["init","v","🆕📒","Empieza un álbum nuevo y vacío en tu carpeta.","Primer día de tu proyecto: abres un cuaderno nuevo.","git init","Create an empty Git repository or reinitialize an existing one"],
+  ["log","v","📜📸📸📸","Muestra la lista de todas las fotos, de la más nueva a la más vieja.","Como ver el diario de todo lo que hiciste.","git log --oneline","Show commit logs"],
+  ["maintenance","a","🔧⏰","Programa limpiezas automáticas del álbum.","Como un robot que ordena tu cuarto cada noche.","git maintenance start","Run tasks to optimize Git repository data"],
+  ["merge","v","🌿 + 🌳 ➜ 🤝","Junta dos caminos en uno.","Tu idea del unicornio quedó genial: la unes al camino principal.","git merge unicornio","Join two or more development histories together"],
+  ["mv","v","📄 ➜ 📁","Mueve o cambia el nombre de un archivo y Git se da cuenta.","Cambias \"dibu1.png\" por \"perrito.png\".","git mv dibu1.png perrito.png","Move or rename a file, a directory, or a symlink"],
+  ["notes","a","📸 + 🗒️","Pega una notita adhesiva en una foto, sin cambiar la foto.","\"Esta foto la revisó mamá\".","git notes add -m \"Revisado\"","Add or inspect object notes"],
+  ["pull","v","☁️ ➜ 💻🤝","Trae lo nuevo de la nube y lo mezcla con tu trabajo (fetch + merge).","Sofía dibujó algo nuevo; lo traes a tu álbum.","git pull","Fetch from and integrate with another repository or a local branch"],
+  ["push","v","💻📒 ➜ ☁️","Sube tus fotos nuevas a la nube.","Compartes tu álbum para que todos lo vean.","git push","Update remote refs along with associated objects"],
+  ["range-diff","r","🌿v1 🆚 🌿v2","Compara dos versiones de un mismo camino.","¿Qué cambió entre mi primer y segundo intento de la maqueta?","git range-diff main..v1 main..v2","Compare two commit ranges (e.g. two versions of a branch)"],
+  ["rebase","a","🌿 ✂️ ➜ 🌳🌿","Despega tus fotos y las vuelve a pegar al final del camino principal, como si hubieras empezado después.","Mueves tu tren de Lego a la punta más nueva de la vía.","git rebase main","Reapply commits on top of another base tip"],
+  ["reset","a","⏪📸","Regresa el marcador del álbum (o la cajita) a una foto anterior.","Sacas un dibujo de la cajita porque te equivocaste.","git reset dibujo.png","Set HEAD or the index to a known state"],
+  ["restore","v","🖼️💥 ➜ 🖼️✨","Devuelve un archivo a como estaba en la última foto.","Le echaste jugo a tu dibujo 🧃: ¡lo recuperas!","git restore dibujo.png","Restore working tree files"],
+  ["revert","v","📸 ➜ 📸↩️","Toma una foto nueva que deshace una foto vieja (sin borrar la historia).","Pintaste el cielo verde; haces una foto que lo vuelve azul.","git revert a1b2c3","Revert some existing commits"],
+  ["rm","v","📄 ➜ 🗑️","Borra un archivo y le avisa a Git que ya no existe.","Ya no quieres el dibujo feo en el álbum.","git rm dibujo-feo.png","Remove files from the working tree and from the index"],
+  ["shortlog","a","📜 ➜ 👧👦","Resume el diario agrupado por quién hizo cada foto.","Sofía hizo 5 fotos, tú hiciste 8.","git shortlog -sn","Summarize git log output"],
+  ["show","v","🔎📸","Muestra una foto con todos sus detalles.","\"Muéstrame qué hice en esa foto\".","git show HEAD","Show various types of objects"],
+  ["sparse-checkout","r","📚 ➜ 📕","Deja en tu mesa solo las carpetas que necesitas de un proyecto gigante.","De toda la biblioteca, solo sacas el libro de dinosaurios.","git sparse-checkout set dinosaurios","Reduce your working tree to a subset of tracked files"],
+  ["stash","v","🖍️ ➜ 🧺 (guardado)","Guarda tus cambios sin terminar en un cajón para usarlos después.","Mamá te llama a comer: guardas el dibujo a medias y luego lo sacas.","git stash\ngit stash pop","Stash the changes in a dirty working directory away"],
+  ["status","v","👀📋","Te dice qué está pasando: qué cambió, qué está en la cajita y qué falta.","\"¿Qué tengo pendiente?\" — como revisar tu mochila.","git status","Show the working tree status"],
+  ["submodule","r","📒 dentro de 📒","Mete un álbum dentro de otro álbum.","Tu proyecto de la feria usa el álbum de fotos del colegio.","git submodule add https://.../otro.git","Initialize, update or inspect submodules"],
+  ["switch","v","🌳 ➡️ 🌿","Cambia de un camino a otro.","Vas del camino principal al camino \"unicornio\".","git switch unicornio","Switch branches"],
+  ["tag","v","📸 ➜ 🏷️⭐","Pone una etiqueta con nombre a una foto importante.","\"Versión 1.0: ¡el juego ya funciona!\"","git tag v1.0","Create, list, delete or verify tags"],
+  ["worktree","a","🪑 + 🪑","Te deja tener dos mesas a la vez, cada una con un camino distinto.","En una mesa arreglas un error y en otra sigues dibujando.","git worktree add ../mesa2 unicornio","Manage multiple working trees"],
+  ["gitk","a","🗺️🌳","Abre un mapa con dibujos de todas las ramas y fotos.","Ves el árbol de tu proyecto como un mapa del tesoro.","gitk --all","The Git repository browser"],
+  ["scalar","r","🏔️📒","Ayuda a manejar proyectos gigantes (de miles de archivos).","Como un ascensor para un edificio enorme.","scalar clone https://.../gigante.git","A tool for managing large Git repositories"]
+ ]},
+ {id:"manipuladores", titulo:"🔧 Ayudantes que cambian cosas", sub:"Comandos que arreglan, configuran u ordenan tu proyecto.", cmds:[
+  ["config","v","⚙️🙋","Guarda tus ajustes, como tu nombre y correo.","Le dices a Git: \"me llamo Mateo\".","git config --global user.name \"Mateo\"","Get and set repository or global options"],
+  ["fast-export","r","📒 ➜ 📤","Saca todo el álbum en un formato de texto para pasarlo a otro sistema.","Copias tu álbum para pasarlo a otro programa.","git fast-export --all > album.txt","Git data exporter"],
+  ["fast-import","r","📥 ➜ 📒","Mete rapidísimo muchísimas fotos al álbum desde otro sistema.","Llenas el álbum de golpe con cosas de otro programa.","git fast-import < album.txt","Backend for fast Git data importers"],
+  ["filter-branch","r","🌿🧽","Reescribe todo un camino (por ejemplo, para quitar un archivo de todas las fotos). Es viejito y lento.","Borras tu número de teléfono de todas las fotos del álbum.","git filter-branch ...","Rewrite branches"],
+  ["mergetool","a","🤝🛠️","Abre un programa que te ayuda cuando dos personas cambiaron lo mismo.","Tú y Sofía pintaron el mismo sol de colores distintos: eliges cuál queda.","git mergetool","Run merge conflict resolution tools to resolve merge conflicts"],
+  ["pack-refs","r","🏷️🏷️🏷️ ➜ 📋","Junta todas las etiquetas en una sola lista ordenada.","Pasas tus stickers sueltos a una sola hoja.","git pack-refs --all","Pack heads and tags for efficient repository access"],
+  ["prune","r","✂️👻","Borra fotos perdidas que ya nadie puede encontrar.","Botas fotos que se cayeron detrás del mueble hace años.","git prune","Prune all unreachable objects from the object database"],
+  ["reflog","a","👣📜","Muestra las huellas de todo lo que hiciste, ¡incluso lo que \"borraste\"!","Te perdiste: sigues tus huellas y recuperas la foto.","git reflog","Manage reflog information"],
+  ["refs","r","🏷️🔬","Mira y cambia las etiquetas de Git muy por dentro.","Como abrir el reloj para ver los engranajes.","git refs list","Low-level access to refs"],
+  ["remote","v","☁️📇","Maneja la libreta de direcciones de las nubes conectadas.","Anotas la dirección de la nube \"origin\".","git remote add origin https://github.com/yo/proyecto.git","Manage set of tracked repositories"],
+  ["repack","r","📦📦 ➜ 📦","Vuelve a empacar las fotos sueltas en paquetes más pequeños.","Metes los juguetes sueltos en cajas para que quepan.","git repack -a -d","Pack unpacked objects in a repository"],
+  ["replace","r","📸 ➜ 🎭📸","Hace que una foto se muestre en lugar de otra.","Como poner una figurita encima de otra en el álbum.","git replace vieja nueva","Create, list, delete refs to replace objects"]
+ ]},
+ {id:"preguntones", titulo:"🔍 Ayudantes que preguntan", sub:"Comandos que investigan y te dan información, sin cambiar nada.", cmds:[
+  ["annotate","a","📄✍️👤","Muestra junto a cada línea quién la escribió (igual que blame).","Cada frase del cuento tiene el nombre de quien la escribió.","git annotate cuento.txt","Annotate file lines with commit information"],
+  ["blame","a","📄🕵️","Te dice quién y cuándo cambió cada línea de un archivo.","¿Quién escribió \"el dragón come helado\"? ¡Fue Sofía el martes!","git blame cuento.txt","Show what revision and author last modified each line of a file"],
+  ["bugreport","a","🐛📝","Prepara un reporte para avisarle a los creadores de Git que algo falla.","Llenas una hoja para el técnico.","git bugreport","Collect information for user to file a bug report"],
+  ["count-objects","r","🔢📦","Cuenta cuántas fotos sueltas hay y cuánto espacio ocupan.","Cuentas tus canicas.","git count-objects -v","Count unpacked number of objects and their disk consumption"],
+  ["diagnose","r","🩺🗜️","Crea un zip con información para revisar la salud del proyecto.","Como llevar el álbum al doctor.","git diagnose","Generate a zip archive of diagnostic information"],
+  ["difftool","a","🖼️🪟🖼️","Muestra las diferencias en un programa con ventanas, lado a lado.","Juego de diferencias, pero con lupa gigante.","git difftool","Show changes using common diff tools"],
+  ["fsck","r","🩺📒","Revisa que ninguna foto del álbum esté rota.","Revisas página por página que nada esté rasgado.","git fsck","Verifies the connectivity and validity of the objects in the database"],
+  ["help","v","🙋❓","Te muestra la ayuda de cualquier comando.","\"¿Cómo se usa commit?\"","git help commit","Display help information about Git"],
+  ["instaweb","r","📒 ➜ 🌐","Abre tu álbum en una página web en tu computador.","Ves tus fotos en el navegador.","git instaweb","Instantly browse your working repository in gitweb"],
+  ["merge-tree","r","🤝👻","Prueba cómo quedaría una mezcla sin tocar nada de verdad.","Imaginas cómo se vería juntar dos dibujos sin pegarlos.","git merge-tree main unicornio","Perform merge without touching index or working tree"],
+  ["rerere","r","🧠🔁","Recuerda cómo arreglaste un choque para arreglarlo solo la próxima vez.","Si ya elegiste el sol amarillo, Git lo recuerda.","git config rerere.enabled true","Reuse recorded resolution of conflicted merges"],
+  ["show-branch","a","🌿🌿📸","Muestra varias ramas y sus fotos una al lado de otra.","Comparas tu camino y el de tu hermano.","git show-branch","Show branches and their commits"],
+  ["verify-commit","r","📸🔏✅","Revisa que una foto tenga una firma real (que no sea falsa).","Como ver que el autógrafo sea de verdad.","git verify-commit HEAD","Check the GPG signature of commits"],
+  ["verify-tag","r","🏷️🔏✅","Revisa que una etiqueta tenga una firma real.","Confirmas que la medalla la dio el profe de verdad.","git verify-tag v1.0","Check the GPG signature of tags"],
+  ["version","v","🔢","Dice qué versión de Git tienes instalada.","Como ver cuántos años tiene tu bicicleta.","git version","Display version information about Git"],
+  ["whatchanged","r","📜🖼️","Muestra el diario con los cambios de cada foto (viejito, mejor usa log).","Lees el diario con dibujos de cada día.","git whatchanged","Show logs with differences each commit introduces"],
+  ["gitweb","r","🌐📒","Una página web para mirar álbumes de Git.","Una vitrina en internet para tus fotos.","(se instala en un servidor)","Git web interface (web frontend to Git repositories)"]
+ ]},
+ {id:"otros", titulo:"🤝 Hablar con otros programas", sub:"Para conversar con sistemas parecidos a Git, pero más viejitos, o enviar cambios por correo.", cmds:[
+  ["archimport","r","🏛️ ➜ 📒","Trae un proyecto del sistema viejo \"Arch\" a Git.","Pasas fotos de un álbum antiguo a uno nuevo.","git archimport ...","Import a GNU Arch repository into Git"],
+  ["cvsexportcommit","r","📸 ➜ 🏛️","Envía una foto de Git al sistema viejo CVS.","Le mandas tu dibujo a un amigo que usa otro álbum.","git cvsexportcommit a1b2c3","Export a single commit to a CVS checkout"],
+  ["cvsimport","r","🏛️ ➜ 📒","Rescata un proyecto del sistema viejo CVS y lo pasa a Git.","Salvas tus dibujos de un cuaderno viejo.","git cvsimport ...","Salvage your data out of another SCM people love to hate"],
+  ["cvsserver","r","🎭🏛️","Hace que Git se disfrace de CVS para programas viejos.","Git se pone un disfraz de abuelito.","git cvsserver","A CVS server emulator for Git"],
+  ["imap-send","r","✉️ ➜ 📥","Pone tus cartas de cambios en una carpeta de tu correo.","Dejas las cartas en el buzón de borradores.","git imap-send < cartas","Send a collection of patches from stdin to an IMAP folder"],
+  ["p4","r","🏢 ⇄ 📒","Trae y envía cambios a Perforce, otro sistema que usan empresas grandes.","Hablas con el álbum de una fábrica de videojuegos.","git p4 clone //proyecto","Import from and submit to Perforce repositories"],
+  ["quiltimport","r","🧵 ➜ 🌿","Pega una pila de parches tipo \"quilt\" en tu rama.","Coses una colcha de retazos sobre tu camino.","git quiltimport","Applies a quilt patchset onto the current branch"],
+  ["request-pull","a","🙏📝","Escribe un resumen para pedir que alguien traiga tus cambios.","\"Profe, ¿puede revisar mis 3 dibujos nuevos?\"","git request-pull main https://...","Generates a summary of pending changes"],
+  ["send-email","r","✉️✉️ ➜ 📮","Envía tus cartas de cambios por correo.","Mandas tus arreglos a los creadores de un proyecto.","git send-email *.patch","Send a collection of patches as emails"],
+  ["svn","r","🏛️ ⇄ 📒","Trabaja con proyectos que viven en Subversion (SVN).","Hablas con un álbum de otra marca.","git svn clone https://...","Bidirectional operation between a Subversion repository and Git"]
+ ]},
+ {id:"motor-cambia", titulo:"⚙️ El motor por dentro: piezas que cambian cosas", sub:"Git por dentro es como un reloj con engranajes. Estos son los engranajes. Casi nadie los usa directamente, ¡pero es bueno saber que existen!", cmds:[
+  ["apply","a","🩹 ➜ 📄","Pega un parche (una lista de cambios) en tus archivos.","Como poner una curita con instrucciones encima del dibujo.","git apply arreglo.patch","Apply a patch to files and/or to the index"],
+  ["checkout-index","r","📦 ➜ 🖍️","Copia archivos de la cajita a tu mesa.","Sacas un dibujo de la caja y lo pones en la mesa.","git checkout-index -a","Copy files from the index to the working tree"],
+  ["commit-graph","r","🗺️⚡","Hace un mapa para encontrar fotos rapidísimo.","Como un índice al final del libro.","git commit-graph write","Write and verify Git commit-graph files"],
+  ["commit-tree","r","🔩📸","Fabrica una foto a mano, pieza por pieza.","Armas la foto con tus propias manos.","git commit-tree <árbol> -m \"hola\"","Create a new commit object"],
+  ["hash-object","r","📄 ➜ 🔢","Calcula el código secreto (huella digital) de un archivo.","Cada dibujo tiene una huella única, como tus dedos.","git hash-object dibujo.png","Compute object ID and optionally create an object from a file"],
+  ["index-pack","r","📦 ➜ 📑","Crea el índice de un paquete de fotos.","Le pones números a las cajas del trasteo.","git index-pack paquete.pack","Build pack index file for an existing packed archive"],
+  ["merge-file","r","📄+📄+📄 ➜ 📄","Mezcla tres versiones de un archivo: la original, la tuya y la de otro.","Juntas tu versión del cuento con la de Sofía.","git merge-file mio.txt base.txt sofia.txt","Run a three-way file merge"],
+  ["merge-index","r","📋🤝","Mezcla los archivos que necesitan mezclarse.","Un ayudante que revisa la lista de mezclas pendientes.","git merge-index git-merge-one-file -a","Run a merge for files needing merging"],
+  ["mktag","r","🔩🏷️","Fabrica una etiqueta a mano revisando que esté bien hecha.","Haces tu propia medalla y el profe la revisa.","git mktag < etiqueta.txt","Creates a tag object with extra validation"],
+  ["mktree","r","🔩🌳","Fabrica una carpeta de Git a partir de una lista.","Armas el árbol de carpetas con una lista.","git mktree < lista.txt","Build a tree-object from ls-tree formatted text"],
+  ["multi-pack-index","r","📦📦📦 ➜ 📑","Hace un solo índice para muchos paquetes.","Un mapa para todas las cajas del garaje.","git multi-pack-index write","Write and verify multi-pack-indexes"],
+  ["pack-objects","r","🧸🧸🧸 ➜ 📦","Mete muchas cosas en un paquete apretadito.","Empacas para un viaje sin que sobre espacio.","git pack-objects ...","Create a packed archive of objects"],
+  ["prune-packed","r","🧸 (repetido) ➜ 🗑️","Borra las cosas sueltas que ya están dentro de un paquete.","Si el juguete ya está en la caja, no necesitas otro afuera.","git prune-packed","Remove extra objects that are already in pack files"],
+  ["read-tree","r","🌳 ➜ 📦","Lee una carpeta guardada y la pone en la cajita.","Vacías una caja vieja en la cajita.","git read-tree HEAD","Reads tree information into the index"],
+  ["replay","r","🎬🌿 ➜ 🌳","(Experimental) Repite tus fotos sobre otra base, como rebase.","Vuelves a grabar tu video pero en otro escenario.","git replay --onto main ...","EXPERIMENTAL: Replay commits on a new base, works with bare repos too"],
+  ["symbolic-ref","r","👉🏷️","Lee o cambia una flecha que apunta a otra etiqueta (como HEAD).","\"Estoy aquí\" en el mapa del centro comercial.","git symbolic-ref HEAD","Read, modify and delete symbolic refs"],
+  ["unpack-objects","r","📦 ➜ 🧸🧸🧸","Desempaca un paquete en cosas sueltas.","Abres la caja de mudanza.","git unpack-objects < paquete.pack","Unpack objects from a packed archive"],
+  ["update-index","r","🖍️ ➜ 📦🔩","Registra archivos en la cajita, a bajo nivel.","Como add, pero con herramientas de mecánico.","git update-index --add archivo","Register file contents in the working tree to the index"],
+  ["update-ref","r","🏷️➡️📸","Mueve una etiqueta a otra foto de forma segura.","Mueves el separador del libro a otra página.","git update-ref refs/heads/main a1b2c3","Update the object name stored in a ref safely"],
+  ["write-tree","r","📦 ➜ 🌳","Convierte lo que hay en la cajita en una carpeta guardada.","Pegas el contenido de la caja en una página.","git write-tree","Create a tree object from the current index"]
+ ]},
+ {id:"motor-pregunta", titulo:"🔬 El motor por dentro: piezas que miran", sub:"Engranajes que investigan cómo está todo por dentro.", cmds:[
+  ["cat-file","r","🔢 ➜ 👀","Muestra qué hay dentro de cualquier objeto de Git.","Abres un huevo sorpresa para ver qué tiene.","git cat-file -p HEAD","Provide contents or details of repository objects"],
+  ["cherry","r","🍒❓","Busca fotos tuyas que todavía no llegan al camino principal.","¿Qué dibujos míos no están aún en el mural del salón?","git cherry main","Find commits yet to be applied to upstream"],
+  ["diff-files","r","🖍️ 🆚 📦","Compara tu mesa con la cajita.","¿Qué cambié desde que lo metí en la caja?","git diff-files","Compares files in the working tree and the index"],
+  ["diff-index","r","🌳 🆚 📦","Compara una carpeta guardada con la cajita o la mesa.","Comparas la foto con lo que hay ahora.","git diff-index HEAD","Compare a tree to the working tree or index"],
+  ["diff-pairs","r","📄📄 🆚","Compara parejas de archivos que tú le das.","Juegas a las diferencias con parejas elegidas.","git diff-pairs","Compare the content and mode of provided blob pairs"],
+  ["diff-tree","r","🌳 🆚 🌳","Compara dos carpetas guardadas.","Comparas dos páginas del álbum.","git diff-tree HEAD~1 HEAD","Compares the content and mode of blobs found via two tree objects"],
+  ["for-each-ref","r","🏷️🏷️🏷️ ➜ 📋","Hace una lista de todas las etiquetas y ramas.","Cuentas todos tus stickers.","git for-each-ref","Output information on each ref"],
+  ["for-each-repo","r","📒📒📒 🔁","Hace el mismo comando en varios álbumes.","Le das de comer a todas tus mascotas a la vez.","git for-each-repo --config=maintenance.repo gc","Run a Git command on a list of repositories"],
+  ["format-rev","r","📸 ➜ 🎀","(Experimental) Muestra fotos con el formato bonito que tú elijas.","Escribes la info de una foto con tu letra favorita.","git format-rev ...","EXPERIMENTAL: Pretty format revisions on demand"],
+  ["get-tar-commit-id","r","🗜️ ➜ 🔢","Averigua de qué foto salió un paquete hecho con archive.","Lees la etiqueta del regalo para saber de dónde vino.","git get-tar-commit-id < regalo.tar","Extract commit ID from an archive created using git-archive"],
+  ["last-modified","r","📄🕐","(Experimental) Dice cuándo se cambió por última vez cada archivo.","¿Cuándo toqué este dibujo por última vez?","git last-modified","EXPERIMENTAL: Show when files were last modified"],
+  ["ls-files","a","📋📄📄","Lista los archivos que Git conoce.","La lista de dibujos que están en el álbum.","git ls-files","Show information about files in the index and the working tree"],
+  ["ls-remote","a","☁️📋","Lista las ramas y etiquetas que hay en la nube.","Miras qué hay en la nube sin descargar nada.","git ls-remote origin","List references in a remote repository"],
+  ["ls-tree","r","🌳📋","Lista lo que hay dentro de una carpeta guardada.","Lees el índice de una página del álbum.","git ls-tree HEAD","List the contents of a tree object"],
+  ["merge-base","r","🌿🌳 ➜ 📍","Encuentra la foto donde dos caminos se separaron.","¿En qué cruce tomamos caminos distintos?","git merge-base main unicornio","Find as good common ancestors as possible for a merge"],
+  ["name-rev","r","🔢 ➜ 🏷️","Le pone un nombre fácil a un código de foto.","\"a1b2c3\" es \"la foto 2 antes de main\".","git name-rev a1b2c3","Find symbolic names for given revs"],
+  ["pack-redundant","r","📦📦 ❓","Busca paquetes repetidos que sobran.","¿Tengo dos cajas con lo mismo?","git pack-redundant --all","Find redundant pack files"],
+  ["repo","r","📒ℹ️","Da información sobre el álbum.","La ficha técnica de tu proyecto.","git repo info","Retrieve information about the repository"],
+  ["rev-list","r","📸📸📸 ➜ 🔢","Lista los códigos de las fotos, de nueva a vieja.","Una lista solo con números de fotos.","git rev-list HEAD","Lists commit objects in reverse chronological order"],
+  ["rev-parse","r","🏷️ ➜ 🔢","Traduce nombres como HEAD a su código real.","\"¿Cuál es el número de la foto main?\"","git rev-parse HEAD","Pick out and massage parameters"],
+  ["show-index","r","📑👀","Muestra el índice de un paquete.","Lees la lista pegada en la caja.","git show-index < paquete.idx","Show packed archive index"],
+  ["show-ref","r","🏷️📋","Lista las etiquetas y ramas de tu álbum.","Tus stickers, con su número.","git show-ref","List references in a local repository"],
+  ["unpack-file","r","🔢 ➜ 📄","Saca el contenido de un objeto a un archivo temporal.","Sacas un dibujo guardado para verlo un ratico.","git unpack-file <código>","Creates a temporary file with a blob's contents"],
+  ["var","r","🔤❓","Muestra variables de Git, como tu editor favorito.","¿Qué lápiz usa Git para escribir?","git var GIT_EDITOR","Show a Git logical variable"],
+  ["verify-pack","r","📦✅","Revisa que un paquete no esté dañado.","Revisas que la caja no esté rota.","git verify-pack -v paquete.idx","Validate packed Git archive files"]
+ ]},
+ {id:"sincronizar", titulo:"🚚 El motor por dentro: los camiones de reparto", sub:"Las piezas que llevan y traen fotos entre computadores. Normalmente trabajan solas cuando usas push, pull o clone.", cmds:[
+  ["daemon","r","🏪📒","Un servidor sencillito que comparte álbumes.","Abres una tiendita para que otros copien tu álbum.","git daemon --base-path=.","A really simple server for Git repositories"],
+  ["fetch-pack","r","🚚 ➜ 📥","Recibe las fotos que te faltan de otro álbum.","El camión que trae los paquetes.","(lo usa fetch por dentro)","Receive missing objects from another repository"],
+  ["http-backend","r","🌐🏪","La parte del servidor que comparte álbumes por internet (HTTP).","El vendedor de la tienda en internet.","(se configura en un servidor web)","Server side implementation of Git over HTTP"],
+  ["send-pack","r","📤 ➜ 🚚","Envía tus fotos a otro álbum.","El camión que lleva tus paquetes.","(lo usa push por dentro)","Push objects over Git protocol to another repository"],
+  ["update-server-info","r","🪧📋","Actualiza un cartel para servidores muy sencillos.","Pegas en la puerta la lista de lo que hay.","git update-server-info","Update auxiliary info file to help dumb servers"],
+  ["http-fetch","r","🌐 ➜ 📥","Descarga desde la nube usando HTTP.","Un mensajero en bicicleta que trae paquetes.","(ayudante interno)","Download from a remote Git repository via HTTP"],
+  ["http-push","r","📤 ➜ 🌐","Envía fotos por HTTP/DAV.","El mensajero que lleva paquetes.","(ayudante interno)","Push objects over HTTP/DAV to another repository"],
+  ["receive-pack","r","📥🏠","Recibe en el servidor lo que alguien envió con push.","El portero que recibe los paquetes.","(ayudante interno)","Receive what is pushed into the repository"],
+  ["shell","r","🔐🐚","Una puerta especial que solo deja entrar para usar Git.","Una puerta que solo abre para el cartero.","(se configura en un servidor)","Restricted login shell for Git-only SSH access"],
+  ["upload-archive","r","🗜️ ➜ 📤","Devuelve un paquete creado con archive.","Envuelve el regalo y lo devuelve.","(ayudante interno)","Send archive back to git-archive"],
+  ["upload-pack","r","📦 ➜ 🚚","Empaca y envía fotos a quien hizo fetch.","El empacador de la bodega.","(ayudante interno)","Send objects packed back to git-fetch-pack"]
+ ]},
+ {id:"ayudantes", titulo:"🧰 Ayudantes internos", sub:"Pequeñas herramientas que Git usa por dentro para revisar, ordenar y recordar cosas.", cmds:[
+  ["check-attr","r","📄🔖❓","Dice qué reglas especiales tiene un archivo (.gitattributes).","¿Este dibujo es de los que no se doblan?","git check-attr -a dibujo.png","Display gitattributes information"],
+  ["check-ignore","a","📄🙈❓","Dice si Git está ignorando un archivo y por qué (.gitignore).","¿Por qué Git no ve mi papel de borrador?","git check-ignore -v borrador.txt","Debug gitignore / exclude files"],
+  ["check-mailmap","r","👤📇","Muestra el nombre y correo correcto de una persona.","Sofi, Sofía y S. son la misma persona.","git check-mailmap \"Sofi <s@x.com>\"","Show canonical names and email addresses of contacts"],
+  ["check-ref-format","r","🏷️✅","Revisa que el nombre de una rama sea válido.","¿Puedo llamar a mi rama \"mi..rama\"? ¡No!","git check-ref-format --branch mi-rama","Ensures that a reference name is well formed"],
+  ["column","r","📝 ➜ 📊","Acomoda texto en columnas bonitas.","Ordenas tu lista de compras en columnas.","git branch | git column","Display data in columns"],
+  ["credential","r","🔑","Trae o guarda tus llaves para entrar a la nube.","El llavero de Git.","(lo usa Git solito)","Retrieve and store user credentials"],
+  ["credential-cache","r","🔑⏲️","Recuerda tu contraseña un ratico en la memoria.","Dejas la llave en la mesa mientras sales y vuelves.","git config credential.helper cache","Helper to temporarily store passwords in memory"],
+  ["credential-store","r","🔑💾","Guarda tu contraseña en un archivo del computador.","Guardas la llave en un cajón (¡menos seguro!).","git config credential.helper store","Helper to store credentials on disk"],
+  ["fmt-merge-msg","r","🤝📝","Escribe automáticamente la nota de una mezcla.","\"Junté la rama unicornio\".","(lo usa merge por dentro)","Produce a merge commit message"],
+  ["hook","r","🪝⚡","Ejecuta acciones automáticas cuando pasa algo (ganchos).","Cada vez que tomas una foto, suena una campanita.","git hook run pre-commit","Run Git hooks"],
+  ["interpret-trailers","r","📝➕","Agrega o lee datos al final de la nota de una foto.","Al final escribes \"Ayudó: Sofía\".","git interpret-trailers --trailer \"Ayudó: Sofía\"","Add or parse metadata in commit messages"],
+  ["mailinfo","r","✉️🔍","Saca el parche y el autor de un correo.","Lees la carta y anotas quién la mandó.","git mailinfo msg patch < carta","Extracts patch and authorship from a single e-mail message"],
+  ["mailsplit","r","📬 ➜ ✉️✉️✉️","Separa un buzón lleno en cartas individuales.","Separas las cartas del buzón una por una.","git mailsplit -o cartas buzon.mbox","Simple UNIX mbox splitter program"],
+  ["merge-one-file","r","📄🤝","Ayudante que mezcla un archivo a la vez.","Un ayudante que pega una pieza por vez.","(lo usa merge-index)","The standard helper program to use with git-merge-index"],
+  ["patch-id","r","🩹🔢","Calcula una huella única para un parche.","Para saber si dos curitas son iguales.","git show HEAD | git patch-id","Compute unique IDs for patches"],
+  ["sh-i18n","r","🌍🗣️","Código que ayuda a Git a hablar varios idiomas.","El traductor de Git.","(código interno)","Git's i18n setup code for shell scripts"],
+  ["sh-setup","r","🧱","Código común que comparten los programas de Git.","Los bloques base de una construcción.","(código interno)","Common Git shell script setup code"],
+  ["stripspace","r","✂️␣","Quita espacios y líneas vacías que sobran.","Borras los espacios de más en tu tarea.","git stripspace < nota.txt","Remove unnecessary whitespace"],
+  ["url-parse","r","🔗 ➜ 🧩","Separa una dirección de Git en sus partes.","https + github.com + mi/proyecto.","git url-parse https://github.com/yo/proyecto.git","Parse and extract git URL components"]
+ ]}
+];
+
+const niveles = {v:["🟢 Mucho","p-verde"],a:["🟡 A veces","p-amarillo"],r:["🔴 Experto","p-rojo"]};
+const cont = document.getElementById('secciones');
+const indice = document.getElementById('indice');
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let total = 0;
+secciones.forEach(sec=>{
+  const a=document.createElement('a'); a.href='#'+sec.id; a.className='pill'; a.textContent=sec.titulo; indice.appendChild(a);
+  const s=document.createElement('section'); s.id=sec.id;
+  s.innerHTML=`<h2>${sec.titulo} <span style="font-size:16px;color:var(--soft)">(${sec.cmds.length})</span></h2><p class="sub">${sec.sub}</p>`;
+  const g=document.createElement('div'); g.className='grid';
+  sec.cmds.forEach(([n,lv,escena,que,ej,cmd,of])=>{
+    total++;
+    const d=document.createElement('article'); d.className='cmd';
+    d.dataset.q=(n+' '+que+' '+ej+' '+of).toLowerCase();
+    d.innerHTML=`<div class="top"><span class="nombre">${esc(n)}</span><span class="nivel ${niveles[lv][1]}">${niveles[lv][0]}</span></div>
+      <div class="escena">${escena}</div>
+      <p class="que">${esc(que)}</p>
+      <p class="ejemplo">🍪 <b>Ejemplo:</b> ${esc(ej)}</p>
+      <code class="term">${esc(cmd)}</code>
+      <p class="oficial">📘 ${esc(of)}</p>`;
+    g.appendChild(d);
+  });
+  s.appendChild(g); cont.appendChild(s);
+});
+document.querySelector('header p').insertAdjacentHTML('beforeend',` <b>(${total} comandos)</b>`);
+
+document.getElementById('buscar').addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('section').forEach(s=>{
+    let vis=0;
+    s.querySelectorAll('.cmd').forEach(c=>{const ok=!q||c.dataset.q.includes(q);c.classList.toggle('oculto',!ok);if(ok)vis++;});
+    s.classList.toggle('oculto',vis===0);
+  });
+});
+
+// ===== Guías =====
+const guias=[
+ ["gitcore-tutorial","🧑‍🔧","Tutorial de Git por dentro, para programadores."],
+ ["gitcredentials","🔑","Cómo darle a Git tu usuario y contraseña."],
+ ["gitcvs-migration","🏛️","Git para quienes venían de CVS."],
+ ["gitdatamodel","🧱","Cómo guarda Git las cosas por dentro."],
+ ["gitdiffcore","🎛️","Ajustar cómo se muestran las diferencias."],
+ ["giteveryday","☀️","Los comandos mínimos para el día a día."],
+ ["gitfaq","❓","Preguntas frecuentes."],
+ ["gitglossary","📖","Diccionario de palabras de Git."],
+ ["gitnamespaces","🗂️","Espacios de nombres en Git."],
+ ["gitremote-helpers","🚚","Ayudantes para hablar con otras nubes."],
+ ["gitsubmodules","📒📒","Un álbum dentro de otro álbum."],
+ ["gittutorial","🎓","Tutorial de introducción a Git."],
+ ["gittutorial-2","🎓🎓","Tutorial de introducción, parte 2."],
+ ["gitworkflows","🔄","Formas recomendadas de trabajar con Git."]
+];
+const gg=document.getElementById('guias');
+guias.forEach(([n,e,t])=>{
+  gg.insertAdjacentHTML('beforeend',`<a class="cmd" style="text-decoration:none;color:inherit" href="https://git-scm.com/docs/${n}" target="_blank" rel="noopener"><div class="top"><span class="nombre">${n}</span></div><div class="escena">${e}</div><p class="que">${t}</p></a>`);
+});
+</script>
+</body>
+</html>
