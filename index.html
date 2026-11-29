@@ -118,6 +118,42 @@
   :root[data-theme="dark"] svg [fill="#2b8a5a"]{fill:#5fd99a}
   :root[data-theme="dark"] svg [fill="#7a4be0"]{fill:#b59bff}
 
+  /* Ejercicios para practicar */
+  .ej-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .ej-pregunta{font-size:19px;margin:14px 0 8px}
+  .ej-ayuda{color:var(--soft);margin:0 0 10px;font-size:15px}
+  .ej-pregunta code,.ej-feedback p code{font-family:Consolas,"Courier New",monospace;background:var(--escena);padding:1px 6px;border-radius:6px}
+  .ej-ops{display:grid;gap:10px}
+  .ej-op,.ficha{font-family:Consolas,"Courier New",monospace;font-size:16px;text-align:left;background:#1e1a2e;color:#9ff5c1;border:3px solid var(--borde);border-radius:12px;padding:10px 14px;cursor:pointer;box-shadow:var(--sombra);word-break:break-word}
+  .ej-op:disabled,.ficha:disabled{cursor:default}
+  .ej-op.bien{outline:4px solid var(--verde);outline-offset:2px}
+  .ej-op.mal{outline:4px solid var(--rojo);outline-offset:2px}
+  .ej-terminal{display:flex;align-items:center;gap:8px;background:#1e1a2e;border:3px solid var(--borde);border-radius:12px;padding:8px 14px;cursor:text}
+  .ej-terminal span{font-family:Consolas,"Courier New",monospace;color:#9ff5c1;font-size:16px}
+  .ej-terminal input{flex:1;min-width:0;font-family:Consolas,"Courier New",monospace;font-size:16px;background:transparent;border:0;color:#9ff5c1;outline:none;padding:4px 0}
+  .ej-terminal input::placeholder{color:#7d7896}
+  .ej-terminal:focus-within{outline:3px solid var(--azul);outline-offset:2px}
+  .ej-elegidos{min-height:62px;margin:0 0 12px;padding:8px 8px 8px 40px;border:3px dashed var(--linea);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+  .ej-elegidos:empty{padding-left:14px;justify-content:center}
+  .ej-elegidos:empty::before{content:attr(data-vacio);color:var(--soft)}
+  .ej-elegidos li{padding-left:4px}
+  .ej-fichas{display:flex;flex-wrap:wrap;gap:8px}
+  .ej-botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .ej-boton{font:inherit;font-size:16px;font-weight:bold;color:#2b2340;background:var(--amarillo);border:3px solid var(--borde);border-radius:12px;padding:8px 16px;cursor:pointer;box-shadow:var(--sombra)}
+  .ej-boton.sec{background:var(--card);color:var(--ink)}
+  .ej-boton:disabled{opacity:.5;cursor:default}
+  .ej-op:focus-visible,.ficha:focus-visible,.ej-boton:focus-visible,.zona-tabs button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+  .ej-feedback{margin-top:14px;padding:12px 14px;border:3px solid var(--borde);border-radius:12px}
+  .ej-feedback.bien{background:var(--p-verde)}
+  .ej-feedback.mal{background:var(--p-rojo)}
+  .ej-feedback.info{background:var(--p-azul)}
+  .ej-feedback p{margin:8px 0 0}
+  .ej-feedback code.term{margin-top:8px}
+  .ej-final{text-align:center;font-size:19px}
+  .ej-final .big{font-size:60px;line-height:1.2}
+  .ej-final .ej-botones{justify-content:center}
+  .solo-lector{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
   /* Estilos para imprimir (para el salón de clases) */
   @media print{
     :root,:root[data-theme="dark"]{
@@ -235,6 +271,15 @@
     <span class="pill p-rojo" data-i18n="leyendaR">🔴 Para expertos o para Git por dentro</span>
   </div>
   <p class="sub" style="margin:0" data-i18n="leerTexto">Cada tarjeta tiene: un dibujo 🎨, qué hace en palabras fáciles, un ejemplo de la vida real 🍪, el comando que escribirías 💻 y la descripción oficial en inglés (en gris).</p>
+</div>
+
+<!-- ================= PRÁCTICA ================= -->
+<div class="solo-pantalla" id="practica">
+  <h2 data-i18n="practicaTitulo">🎮 ¡A practicar!</h2>
+  <p class="sub" data-i18n="practicaTexto">Pon a prueba lo que aprendiste. Elige qué tan difícil lo quieres y gana estrellas ⭐:</p>
+  <div class="zona-tabs" id="nivelesEj" role="group" aria-label="Dificultad" data-i18n-attr="aria-label:practicaAria"></div>
+  <div class="caja" id="ejercicio"></div>
+  <p class="solo-lector" id="ejAnuncio" aria-live="polite"></p>
 </div>
 
 <nav class="indice" id="indice">
@@ -502,13 +547,57 @@ const guias=[
  ["gitworkflows","🔄","Formas recomendadas de trabajar con Git."]
 ];
 
+// ===== Ejercicios para practicar =====
+// Tres niveles. Cada ejercicio tiene una pregunta (p) y una explicación (exp).
+// Lo que va entre `comillas invertidas` se muestra como código.
+//  - elige:   ops = opciones; la PRIMERA es la correcta (se mezclan al mostrarlas).
+//  - escribe: sol = la respuesta que se muestra; r = respuestas aceptadas (si falta, solo sol).
+//             En r, * quiere decir "cualquier texto" (por ejemplo, la notita de un commit).
+//             pista = ayuda opcional.
+//  - ordena:  pasos = los comandos en el orden correcto (se mezclan al mostrarlos).
+const ejercicios = {
+ facil:[
+  {tipo:"elige", p:"Terminaste tu dibujo de un gato 🐱 y quieres ponerlo en la cajita 📦 para la próxima foto. ¿Qué comando usas?", ops:["git add gato.png","git commit","git push"], exp:"`add` pone tus cambios en la cajita. Después, `commit` toma la foto."},
+  {tipo:"elige", p:"Ya pusiste todo en la cajita. Ahora quieres tomar la foto 📸 y escribirle una notita.", ops:["git commit -m \"Dibujé un gato\"","git add .","git clone"], exp:"`commit` toma la foto de lo que hay en la cajita y la guarda en tu álbum. La notita va después de `-m`."},
+  {tipo:"elige", p:"Quieres subir tu álbum a la nube ☁️ para que tu amiga Sofía lo pueda ver.", ops:["git push","git pull","git init"], exp:"`push` quiere decir \"empujar\": empuja tus fotos hacia la nube."},
+  {tipo:"elige", p:"Sofía subió dibujos nuevos a la nube. Quieres traerlos a tu mesa 🏡.", ops:["git pull","git push","git log"], exp:"`pull` quiere decir \"jalar\": jala las fotos nuevas de la nube hacia ti."},
+  {tipo:"elige", p:"Vas a empezar un proyecto nuevo en una carpeta vacía. ¿Con qué abres un álbum nuevo 🆕📒?", ops:["git init","git clone","git commit"], exp:"`init` crea un álbum nuevo y vacío en tu carpeta. Solo se usa una vez por proyecto."},
+  {tipo:"elige", p:"Quieres saber cómo está tu mesa: qué dibujos cambiaste y cuáles ya están en la cajita 📦.", ops:["git status","git log","git gc"], exp:"`status` es como preguntarle a Git: \"¿cómo va todo?\". Es el comando que más vas a usar."},
+  {tipo:"elige", p:"Quieres ver la lista de todas las fotos que has tomado, como un diario 📜.", ops:["git log","git status","git diff"], exp:"`log` muestra todas las fotos del álbum, de la más nueva a la más vieja."},
+  {tipo:"elige", p:"Sofía tiene un álbum en la nube y tú quieres una copia completa en tu computador 💻.", ops:["git clone https://github.com/sofia/album.git","git init","git push"], exp:"`clone` fotocopia todo el álbum de la nube, con todas sus fotos."}
+ ],
+ media:[
+  {tipo:"escribe", p:"Pon el dibujo `gato.png` en la cajita 📦.", sol:"git add gato.png", pista:"Empieza con `git add` y después escribe el nombre del archivo.", exp:"`git add gato.png` pone solo ese dibujo en la cajita."},
+  {tipo:"escribe", p:"Toma la foto 📸 con la notita \"Dibujé un gato\".", sol:"git commit -m \"Dibujé un gato\"", r:["git commit -m \"*\""], pista:"Escribe `git commit -m` y después tu notita entre comillas.", exp:"`-m` quiere decir \"mensaje\": es la notita de la foto. Siempre va entre comillas."},
+  {tipo:"escribe", p:"Crea un camino nuevo 🌿 llamado `unicornio` (solo crearlo, sin cambiarte a él).", sol:"git branch unicornio", pista:"Camino, en Git, se dice branch.", exp:"`git branch unicornio` crea el camino, pero tú sigues en el camino donde estabas."},
+  {tipo:"escribe", p:"Cámbiate al camino `unicornio` 🦄.", sol:"git switch unicornio", r:["git switch unicornio","git checkout unicornio"], pista:"\"Cambiar\" en inglés es switch.", exp:"`switch` te lleva a otro camino. Antes se usaba `git checkout unicornio`, que también funciona."},
+  {tipo:"escribe", p:"Estás en el camino `main`. Junta el camino `unicornio` con `main` 🤝.", sol:"git merge unicornio", pista:"\"Juntar\", en Git, se dice merge.", exp:"`git merge unicornio` trae las fotos del camino unicornio al camino donde estás."},
+  {tipo:"escribe", p:"Pon TODOS los cambios de tu mesa en la cajita de una sola vez.", sol:"git add .", r:["git add .","git add -A","git add --all"], pista:"Usa `git add` con un punto al final. El punto quiere decir \"todo lo de esta carpeta\".", exp:"`git add .` pone en la cajita todo lo que cambió en tu carpeta."},
+  {tipo:"escribe", p:"Pregúntale a Git cómo está tu mesa 🔍.", sol:"git status", pista:"\"Estado\" en inglés es status.", exp:"`git status` te dice qué cambió, qué está en la cajita y en qué camino estás."},
+  {tipo:"escribe", p:"Haz una copia del álbum de Sofía. Su dirección es `https://github.com/sofia/album.git`", sol:"git clone https://github.com/sofia/album.git", pista:"Escribe `git clone` y después la dirección.", exp:"`git clone` y la dirección: así te traes el álbum completo de la nube."}
+ ],
+ dificil:[
+  {tipo:"ordena", p:"Empieza un proyecto nuevo y guarda tu primer dibujo en el álbum.", pasos:["git init","git add dibujo.png","git commit -m \"Mi primer dibujo\""], exp:"Primero abres el álbum (`init`), luego pones el dibujo en la cajita (`add`) y al final tomas la foto (`commit`)."},
+  {tipo:"ordena", p:"Trae lo nuevo de Sofía, guarda tu dibujo del sol ☀️ y súbelo a la nube.", pasos:["git pull","git add sol.png","git commit -m \"Dibujé un sol\"","git push"], exp:"Es buena idea hacer `pull` antes de trabajar, para tener lo último de Sofía. Al final, `push` sube tu foto."},
+  {tipo:"ordena", p:"Prueba una idea en un camino nuevo y después júntala con `main`.", pasos:["git switch -c unicornio","git add unicornio.png","git commit -m \"Agregué un unicornio\"","git switch main","git merge unicornio"], exp:"Creas el camino y te cambias a él (`switch -c`), tomas la foto, vuelves a `main` y juntas los caminos (`merge`)."},
+  {tipo:"escribe", p:"Crea el camino `arcoiris` 🌈 y cámbiate a él, todo con un solo comando.", sol:"git switch -c arcoiris", r:["git switch -c arcoiris","git switch --create arcoiris","git checkout -b arcoiris"], pista:"Usa `git switch` con la opción `-c` (de \"crear\").", exp:"`-c` quiere decir \"crear\". Antes se hacía con `git checkout -b arcoiris`."},
+  {tipo:"escribe", p:"¡Uy! Pusiste `secreto.txt` en la cajita por error. Sácalo de la cajita, pero sin borrarlo de tu mesa.", sol:"git restore --staged secreto.txt", r:["git restore --staged secreto.txt","git restore -S secreto.txt","git reset secreto.txt","git reset -- secreto.txt","git reset HEAD secreto.txt","git reset HEAD -- secreto.txt"], pista:"Usa `git restore` con la opción `--staged` (staged es la cajita).", exp:"`restore --staged` saca el archivo de la cajita. Tu archivo sigue en la mesa, sin cambios."},
+  {tipo:"escribe", p:"Te llaman a comer 🍝 y tu dibujo está a medias. Guárdalo en un cajón secreto para seguir después, sin tomar una foto.", sol:"git stash", r:["git stash","git stash push","git stash -m \"*\"","git stash push -m \"*\""], pista:"\"Esconder\", en Git, se dice stash.", exp:"`git stash` esconde tus cambios en un cajón y deja tu mesa limpia."},
+  {tipo:"escribe", p:"Ya volviste de comer. Saca tu dibujo del cajón secreto para seguir dibujando.", sol:"git stash pop", r:["git stash pop","git stash apply"], pista:"Escribe `git stash` y después pop, como cuando algo salta: ¡pop!", exp:"`git stash pop` saca tus cambios del cajón y los pone otra vez en tu mesa."},
+  {tipo:"escribe", p:"La foto `a1b2c3` tenía un error 🐛. Crea una foto nueva que lo deshaga, sin borrar nada de la historia.", sol:"git revert a1b2c3", pista:"\"Revertir\" en inglés es revert.", exp:"`git revert` no borra la foto vieja: toma una foto nueva que hace lo contrario. Así la historia queda completa."}
+ ]
+};
+
 // =====================================================================
 // ===== Idiomas =====
 // El español es el idioma base: sus textos fijos se leen del propio HTML
 // (elementos con data-i18n / data-i18n-attr) y los datos están arriba.
 // Cada archivo i18n/xx.js agrega window.I18N.xx con la misma forma:
 //   { nombre, corto, locale, textos:{clave:html}, js:{...}, pasos:[[botón,texto,comando]],
-//     secciones:{id:[título,subtítulo]}, cmds:{nombre:[qué,ejemplo,comando?,escena?]}, guias:{nombre:texto} }
+//     secciones:{id:[título,subtítulo]}, cmds:{nombre:[qué,ejemplo,comando?,escena?]}, guias:{nombre:texto},
+//     ejercicios:{facil:[...], media:[...], dificil:[...]} }
+// En ejercicios, cada objeto cambia solo los campos que trae (p, exp, pista, ops, sol, r, pasos)
+// del ejercicio en español que está en la misma posición.
 // Si falta algo en una traducción, se muestra en español.
 // =====================================================================
 const ES = {
@@ -517,7 +606,23 @@ const ES = {
   js:{
     total:"({n} comandos)", ejemplo:"Ejemplo:",
     temaAOscuro:"Cambiar a modo oscuro", temaAClaro:"Cambiar a modo claro",
-    niveles:{v:"🟢 Mucho", a:"🟡 A veces", r:"🔴 Experto"}
+    niveles:{v:"🟢 Mucho", a:"🟡 A veces", r:"🔴 Experto"},
+    // Práctica
+    dificultades:{facil:"🟢 Fácil", media:"🟡 Media", dificil:"🔴 Difícil"},
+    ejNumero:"Ejercicio {i} de {n}", puntos:"⭐ {p}",
+    eligeAyuda:"Toca la respuesta correcta:",
+    escribeAyuda:"Escribe el comando y aprieta Enter:",
+    escribeAqui:"escribe aquí tu comando", escribeAria:"Tu comando",
+    ordenaAyuda:"Toca los comandos en el orden correcto. Si te equivocas, toca un paso para sacarlo.",
+    ordenaVacio:"Aquí aparecerán tus pasos 👇",
+    comprobar:"Comprobar ✅", verPista:"Ver pista 💡", borrar:"Empezar de nuevo ↩️",
+    siguiente:"Siguiente ➡️", verResultado:"Ver mi resultado 🏁",
+    bien:"🎉 ¡Muy bien!", mal:"🙈 Casi... La respuesta correcta es:",
+    vacio:"Primero escribe un comando ✏️", sinGit:"Pista: todos los comandos empiezan con git 😉",
+    final:"Sacaste {p} de {n} estrellas ⭐",
+    finalPerfecto:"¡Perfecto! ¡Eres un experto en Git! 🏆", finalBien:"¡Muy buen trabajo! Sigue practicando 🌟",
+    finalAnimo:"¡Buen intento! Lee las tarjetas de abajo y vuelve a jugar 💪",
+    otraVez:"Jugar otra vez 🔁", siguienteNivel:"Probar el nivel {nivel} ➡️"
   },
   pasos, guias:{}, secciones:{}, cmds:{}
 };
@@ -610,6 +715,173 @@ function pintarGuias(){
   });
 }
 
+// --- Práctica ---
+const nivelesEjEl = document.getElementById('nivelesEj');
+const ejEl = document.getElementById('ejercicio');
+const anuncioEl = document.getElementById('ejAnuncio');
+const NIVELES_EJ = ['facil', 'media', 'dificil'];
+let prac = {nivel:'facil', i:0, puntos:0};
+
+// `texto` → <code>texto</code> (después de escapar)
+const conCodigo = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+// Orden al azar de 0..n-1
+function mezclar(n){
+  const a = [...Array(n).keys()];
+  for (let i = n-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// Ejercicios del nivel en el idioma actual (lo que no esté traducido queda en español)
+function ejerciciosNivel(nv){
+  const t = (IDIOMAS[idioma].ejercicios || {})[nv] || [];
+  return ejercicios[nv].map((e, i) => Object.assign({}, e, t[i] || {}));
+}
+// Deja el comando escrito listo para comparar: comillas rectas, sin espacios de más, sin "$ "
+function normalizar(s){
+  return s.replace(/[“”„«»]/g, '"').replace(/[‘’']/g, '"').replace(/\s+/g, ' ').trim()
+          .replace(/^\$ ?/, '').replace(/^git\b/i, 'git');
+}
+function coincide(valor, patron){
+  const re = normalizar(patron).split('*').map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^"]+');
+  return new RegExp('^' + re + '$').test(valor);
+}
+
+function prepararEjercicio(){
+  const e = ejercicios[prac.nivel][prac.i];
+  Object.assign(prac, {respondido:false, acierto:false, elegida:null, elegidos:[], valor:'', pista:false, aviso:'', mezcla:[]});
+  if (!e) return;
+  const n = e.tipo === 'elige' ? e.ops.length : e.tipo === 'ordena' ? e.pasos.length : 0;
+  prac.mezcla = mezclar(n);
+  // En "ordena", que no salga ya ordenado
+  while (e.tipo === 'ordena' && n > 1 && prac.mezcla.every((v, k) => v === k)) prac.mezcla = mezclar(n);
+}
+function empezarNivel(nv){
+  prac = {nivel:nv, i:0, puntos:0};
+  prepararEjercicio();
+  anuncioEl.textContent = '';
+  pintarPractica('#ejercicio .ej-op, #ejercicio .ficha, #ejInput');
+}
+function responder(ok){
+  prac.respondido = true; prac.acierto = ok; prac.aviso = '';
+  if (ok) prac.puntos++;
+  pintarPractica('#ejSiguiente');
+  anuncioEl.textContent = ok ? tr('bien') : tr('mal') + ' ' + solucion(ejerciciosNivel(prac.nivel)[prac.i]);
+}
+function solucion(e){
+  return e.tipo === 'elige' ? e.ops[0] : e.tipo === 'ordena' ? e.pasos.join('\n') : e.sol;
+}
+
+// foco: selector del elemento que recibe el foco después de pintar (solo cuando el niño hizo algo)
+function pintarPractica(foco){
+  const dif = tr('dificultades');
+  nivelesEjEl.innerHTML = '';
+  NIVELES_EJ.forEach(nv => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = dif[nv];
+    b.classList.toggle('on', nv === prac.nivel); b.setAttribute('aria-pressed', nv === prac.nivel);
+    b.onclick = () => empezarNivel(nv);
+    nivelesEjEl.appendChild(b);
+  });
+
+  const lista = ejerciciosNivel(prac.nivel), total = lista.length;
+
+  // Pantalla final
+  if (prac.i >= total) {
+    const p = prac.puntos, perfecto = p === total, bien = p >= total/2;
+    const sig = NIVELES_EJ[NIVELES_EJ.indexOf(prac.nivel) + 1];
+    ejEl.innerHTML = `<div class="ej-final">
+      <div class="big">${perfecto ? '🏆' : bien ? '🌟' : '💪'}</div>
+      <p><b>${esc(tr('final').replace('{p}', p).replace('{n}', total))}</b></p>
+      <p>${esc(perfecto ? tr('finalPerfecto') : bien ? tr('finalBien') : tr('finalAnimo'))}</p>
+      <div class="ej-botones">
+        <button type="button" class="ej-boton${sig ? ' sec' : ''}" id="ejOtraVez">${esc(tr('otraVez'))}</button>
+        ${sig ? `<button type="button" class="ej-boton" id="ejSigNivel">${esc(tr('siguienteNivel').replace('{nivel}', dif[sig]))}</button>` : ''}
+      </div></div>`;
+    document.getElementById('ejOtraVez').onclick = () => empezarNivel(prac.nivel);
+    if (sig) document.getElementById('ejSigNivel').onclick = () => empezarNivel(sig);
+    if (foco) {
+      document.getElementById(sig ? 'ejSigNivel' : 'ejOtraVez').focus({preventScroll:true});
+      anuncioEl.textContent = tr('final').replace('{p}', p).replace('{n}', total);
+    }
+    return;
+  }
+
+  const e = lista[prac.i], hecho = prac.respondido, dis = hecho ? ' disabled' : '';
+  let h = `<div class="ej-top">
+      <span class="pill">${esc(tr('ejNumero').replace('{i}', prac.i+1).replace('{n}', total))}</span>
+      <span class="pill">${esc(tr('puntos').replace('{p}', prac.puntos))}</span>
+    </div>
+    <p class="ej-pregunta">${conCodigo(e.p)}</p>`;
+
+  if (e.tipo === 'elige') {
+    h += `<p class="ej-ayuda">${esc(tr('eligeAyuda'))}</p><div class="ej-ops">` + prac.mezcla.map(k => {
+      const cl = !hecho ? '' : k === 0 ? ' bien' : k === prac.elegida ? ' mal' : '';
+      const marca = !hecho ? '' : k === 0 ? '✅ ' : k === prac.elegida ? '❌ ' : '';
+      return `<button type="button" class="ej-op${cl}" data-k="${k}"${dis}>${marca}${esc(e.ops[k])}</button>`;
+    }).join('') + '</div>';
+  } else if (e.tipo === 'escribe') {
+    h += `<p class="ej-ayuda">${esc(tr('escribeAyuda'))}</p>
+      <label class="ej-terminal"><span aria-hidden="true">$</span><input id="ejInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+        aria-label="${esc(tr('escribeAria'))}" placeholder="${esc(tr('escribeAqui'))}" value="${esc(prac.valor)}"${dis}></label>`;
+  } else {
+    h += `<p class="ej-ayuda">${esc(tr('ordenaAyuda'))}</p>`
+      + `<ol class="ej-elegidos" data-vacio="${esc(tr('ordenaVacio'))}">`
+      + prac.elegidos.map((k, pos) => `<li><button type="button" class="ficha" data-quitar="${pos}"${dis}>${esc(e.pasos[k])}</button></li>`).join('')
+      + `</ol><div class="ej-fichas">`
+      + prac.mezcla.filter(k => !prac.elegidos.includes(k)).map(k => `<button type="button" class="ficha" data-k="${k}"${dis}>${esc(e.pasos[k])}</button>`).join('')
+      + '</div>';
+  }
+
+  h += '<div class="ej-botones">';
+  if (!hecho) {
+    if (e.tipo === 'escribe' && e.pista && !prac.pista) h += `<button type="button" class="ej-boton sec" id="ejPista">${esc(tr('verPista'))}</button>`;
+    if (e.tipo === 'ordena') h += `<button type="button" class="ej-boton sec" id="ejBorrar"${prac.elegidos.length ? '' : ' disabled'}>${esc(tr('borrar'))}</button>`;
+    if (e.tipo !== 'elige') h += `<button type="button" class="ej-boton" id="ejComprobar"${e.tipo === 'ordena' && prac.elegidos.length < e.pasos.length ? ' disabled' : ''}>${esc(tr('comprobar'))}</button>`;
+  } else {
+    h += `<button type="button" class="ej-boton" id="ejSiguiente">${esc(prac.i+1 < total ? tr('siguiente') : tr('verResultado'))}</button>`;
+  }
+  h += '</div>';
+
+  if (!hecho && prac.pista) h += `<div class="ej-feedback info">💡 ${conCodigo(e.pista)}</div>`;
+  if (!hecho && prac.aviso) h += `<div class="ej-feedback info">${esc(prac.aviso)}</div>`;
+  if (hecho) {
+    h += `<div class="ej-feedback ${prac.acierto ? 'bien' : 'mal'}"><b>${esc(prac.acierto ? tr('bien') : tr('mal'))}</b>`
+      + (prac.acierto ? '' : `<code class="term">${esc(solucion(e))}</code>`)
+      + `<p>${conCodigo(e.exp)}</p></div>`;
+  }
+  ejEl.innerHTML = h;
+
+  // Eventos
+  ejEl.querySelectorAll('.ej-op').forEach(b => b.onclick = () => { prac.elegida = +b.dataset.k; responder(prac.elegida === 0); });
+  ejEl.querySelectorAll('.ficha[data-k]').forEach(b => b.onclick = () => {
+    prac.elegidos.push(+b.dataset.k);
+    pintarPractica(prac.elegidos.length < e.pasos.length ? '#ejercicio .ej-fichas .ficha' : '#ejComprobar');
+  });
+  ejEl.querySelectorAll('.ficha[data-quitar]').forEach(b => b.onclick = () => {
+    prac.elegidos.splice(+b.dataset.quitar, 1);
+    pintarPractica('#ejercicio .ej-fichas .ficha');
+  });
+  const input = document.getElementById('ejInput');
+  if (input) {
+    input.oninput = () => { prac.valor = input.value; };
+    input.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); comprobar(e); } };
+  }
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+  on('ejComprobar', () => comprobar(e));
+  on('ejPista', () => { prac.pista = true; pintarPractica('#ejInput'); });
+  on('ejBorrar', () => { prac.elegidos = []; pintarPractica('#ejercicio .ej-fichas .ficha'); });
+  on('ejSiguiente', () => { prac.i++; prepararEjercicio(); anuncioEl.textContent = ''; pintarPractica('#ejercicio .ej-op, #ejercicio .ficha, #ejInput'); });
+
+  if (foco) { const el = ejEl.querySelector(foco); if (el) el.focus({preventScroll:true}); }
+}
+
+function comprobar(e){
+  if (e.tipo === 'ordena') return responder(prac.elegidos.every((k, pos) => k === pos));
+  const v = normalizar(prac.valor);
+  if (!v) { prac.aviso = tr('vacio'); return pintarPractica('#ejInput'); }
+  if (!/^git( |$)/.test(v)) { prac.aviso = tr('sinGit'); return pintarPractica('#ejInput'); }
+  responder((e.r || [e.sol]).some(p => coincide(v, p)));
+}
+prepararEjercicio();
+
 // --- Botones de idioma ---
 const idiomasEl = document.getElementById('idiomas');
 Object.entries(IDIOMAS).forEach(([cod, d]) => {
@@ -629,7 +901,7 @@ function cambiarIdioma(cod, guardar){
     el.dataset.i18nAttr.split(';').forEach(par => { const [atr, clave] = par.split(':'); el.setAttribute(atr, texto(clave)); })
   );
   idiomasEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === cod));
-  pintarPasos(); pintarSecciones(); pintarGuias(); pintarBotonTema();
+  pintarPasos(); pintarSecciones(); pintarGuias(); pintarPractica(); pintarBotonTema();
   if (guardar) {
     try { localStorage.setItem('idioma', cod); } catch(e){}
     // El enlace de la página guarda el idioma, para poder compartirlo (?lang=de)

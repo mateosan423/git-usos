@@ -15,6 +15,10 @@ También puedes descargar el repo y abrir `index.html` en tu navegador. No neces
 - Un dibujo de qué es una rama
 - Una tarjeta por comando: dibujo, explicación, ejemplo de la vida real, comando y descripción oficial
 - Un buscador
+- Ejercicios para practicar 🎮 en 3 dificultades, con estrellas ⭐ y una explicación en cada respuesta:
+  - 🟢 **Fácil:** elegir el comando correcto entre 3 opciones
+  - 🟡 **Media:** escribir el comando en una terminal de juguete (con pistas 💡)
+  - 🔴 **Difícil:** ordenar los pasos de una tarea y escribir comandos más avanzados (`switch -c`, `restore --staged`, `stash`, `revert`)
 - Idiomas 🌍: español, alemán e inglés (botones arriba a la izquierda). También puedes abrirla directo en un idioma con `?lang=de` o `?lang=en`
 - Modo oscuro 🌙 (sigue el de tu computador, o lo cambias con el botón de arriba a la derecha)
 - Botón para volver arriba ⬆️
