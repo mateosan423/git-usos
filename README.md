@@ -2,11 +2,30 @@
 
 Una página web que explica **los 160 comandos** de la [lista oficial de Git](https://git-scm.com/docs/git#_git_commands) con dibujos, palabras sencillas y ejemplos que un niño de 9 años puede entender.
 
-Abre `index.html` en tu navegador para verla.
+### 👉 [Ver la página en vivo](https://mateosan423.github.io/git-usos/)
 
-Incluye:
+[![Captura de la página Git explicado para niños](captura.png)](https://mateosan423.github.io/git-usos/)
+
+También puedes descargar el repo y abrir `index.html` en tu navegador. No necesita instalar nada.
+
+## Incluye
+
 - Un diagrama de los 4 lugares de Git (mesa, cajita, álbum y nube)
-- Una animación paso a paso de add → commit → push → pull
+- Un recorrido paso a paso de add → commit → push → pull
 - Un dibujo de qué es una rama
 - Una tarjeta por comando: dibujo, explicación, ejemplo de la vida real, comando y descripción oficial
 - Un buscador
+- Modo oscuro 🌙 (sigue el de tu computador, o lo cambias con el botón de arriba a la derecha)
+- Botón para volver arriba ⬆️
+- Versión para imprimir 🖨️: sin botones ni buscador, con las tarjetas de 2 en 2 y cada sección en su propia hoja. Ideal para el salón de clases.
+
+## Publicarla gratis con GitHub Pages
+
+1. En GitHub, entra al repo y ve a **Settings → Pages**.
+2. En **Build and deployment**, elige **Deploy from a branch**.
+3. Escoge la rama `main` y la carpeta `/ (root)`, y aprieta **Save**.
+4. En uno o dos minutos la página queda en `https://mateosan423.github.io/git-usos/`.
+
+## Licencia
+
+[MIT](LICENSE): puedes usarla, copiarla y cambiarla libremente, solo mantén el aviso de autoría.

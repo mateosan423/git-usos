@@ -4,54 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Git para niños: todos los comandos explicados con dibujos</title>
+<meta name="description" content="Los 160 comandos de Git explicados para niños con dibujos, palabras sencillas y ejemplos de la vida diaria.">
+<meta name="theme-color" content="#ffd76a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐙</text></svg>">
+<!-- Open Graph: cómo se ve el enlace al compartirlo -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="🐙 Git explicado para niños">
+<meta property="og:description" content="Los 160 comandos de Git explicados con dibujos y ejemplos que un niño de 9 años puede entender.">
+<meta property="og:url" content="https://mateosan423.github.io/git-usos/">
+<meta property="og:image" content="https://mateosan423.github.io/git-usos/captura.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Aplica el tema guardado antes de pintar la página (evita un parpadeo)
+  try { const t = localStorage.getItem('tema'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch(e){}
+</script>
 <style>
   :root{
     --bg:#fff9ef; --ink:#2b2340; --soft:#6b6385; --card:#ffffff;
     --verde:#3fbf7f; --amarillo:#ffc53d; --rojo:#ff6b6b; --azul:#4d8af0; --morado:#9b6bff;
     --sombra:0 4px 0 rgba(43,35,64,.15);
+    /* colores de las piezas (se cambian en modo oscuro) */
+    --borde:#2b2340; --linea:#e3d7bf; --escena:#f4f0ff; --ejemplo:#fff7e0;
+    --p-verde:#d8f5e6; --p-amarillo:#fff1c7; --p-rojo:#ffe0e0; --p-morado:#e4dcff; --p-azul:#dbe9ff;
+    --cab1:#ffd76a; --cab2:#ff9f6b; --nombre:#2b2340;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1726; --ink:#f3eefc; --soft:#b3aac8; --card:#262036;
+      --sombra:0 4px 0 rgba(0,0,0,.45);
+      --borde:#8f84b0; --linea:#3d3552; --escena:#322a47; --ejemplo:#3a3222;
+      --p-verde:#1f4434; --p-amarillo:#4a3d16; --p-rojo:#4d2626; --p-morado:#3a2f5e; --p-azul:#22365a;
+      --cab1:#7a5a12; --cab2:#8a3f22; --nombre:#120f1b;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1b1726; --ink:#f3eefc; --soft:#b3aac8; --card:#262036;
+    --sombra:0 4px 0 rgba(0,0,0,.45);
+    --borde:#8f84b0; --linea:#3d3552; --escena:#322a47; --ejemplo:#3a3222;
+    --p-verde:#1f4434; --p-amarillo:#4a3d16; --p-rojo:#4d2626; --p-morado:#3a2f5e; --p-azul:#22365a;
+    --cab1:#7a5a12; --cab2:#8a3f22; --nombre:#120f1b;
+    color-scheme:dark;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Comic Sans MS","Comic Neue","Trebuchet MS",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  header{background:linear-gradient(135deg,#ffd76a,#ff9f6b);padding:40px 20px 30px;text-align:center;border-bottom:4px solid var(--ink)}
+  a{color:var(--azul)}
+  header{position:relative;background:linear-gradient(135deg,var(--cab1),var(--cab2));padding:40px 20px 30px;text-align:center;border-bottom:4px solid var(--borde)}
   header h1{margin:0;font-size:clamp(28px,5vw,48px)}
   header p{margin:10px auto 0;max-width:700px;font-size:18px}
   main{max-width:1150px;margin:0 auto;padding:20px}
   h2{font-size:30px;margin:40px 0 6px}
   h3{font-size:22px;margin:28px 0 4px}
   .sub{color:var(--soft);margin:0 0 16px}
-  .caja{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:20px;box-shadow:var(--sombra);margin:16px 0}
+  .caja{background:var(--card);border:3px solid var(--borde);border-radius:20px;padding:20px;box-shadow:var(--sombra);margin:16px 0}
   svg text{font-family:inherit}
+  /* Los dibujos SVG usan los colores del tema */
+  svg text:not([fill]){fill:var(--ink)}
+  svg [stroke="#2b2340"]{stroke:var(--borde)}
+  svg [fill="#2b2340"]{fill:var(--borde)}
+  svg [fill="#fff"]{fill:var(--card)}
+  svg [fill="#d8f5e6"]{fill:var(--p-verde)}
+  svg [fill="#fff1c7"]{fill:var(--p-amarillo)}
+  svg [fill="#e4dcff"]{fill:var(--p-morado)}
+  svg [fill="#dbe9ff"]{fill:var(--p-azul)}
   .leyenda{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-  .pill{border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;background:#fff}
-  .p-verde{background:#d8f5e6}.p-amarillo{background:#fff1c7}.p-rojo{background:#ffe0e0}
-  nav.indice{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px dashed #e3d7bf;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{border:2px solid var(--borde);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--card)}
+  .p-verde{background:var(--p-verde)}.p-amarillo{background:var(--p-amarillo)}.p-rojo{background:var(--p-rojo)}
+  nav.indice{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:2px dashed var(--linea);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   nav.indice a{text-decoration:none;color:var(--ink);font-size:14px}
-  #buscar{flex:1;min-width:200px;font:inherit;font-size:16px;padding:8px 14px;border:3px solid var(--ink);border-radius:999px}
+  #buscar{flex:1;min-width:200px;font:inherit;font-size:16px;padding:8px 14px;border:3px solid var(--borde);border-radius:999px;background:var(--card);color:var(--ink)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-  .cmd{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:8px}
+  .cmd{background:var(--card);border:3px solid var(--borde);border-radius:18px;padding:14px 16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:8px}
   .cmd .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .cmd .nombre{font-family:Consolas,"Courier New",monospace;font-weight:bold;font-size:18px;background:#2b2340;color:#fff;padding:2px 10px;border-radius:8px}
-  .nivel{font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;white-space:nowrap}
-  .escena{font-size:30px;text-align:center;background:#f4f0ff;border-radius:12px;padding:8px 4px;letter-spacing:2px}
+  .cmd .nombre{font-family:Consolas,"Courier New",monospace;font-weight:bold;font-size:18px;background:var(--nombre);color:#fff;padding:2px 10px;border-radius:8px}
+  .nivel{font-size:12px;border:2px solid var(--borde);border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .escena{font-size:30px;text-align:center;background:var(--escena);border-radius:12px;padding:8px 4px;letter-spacing:2px}
   .que{margin:0;font-size:15px}
-  .ejemplo{margin:0;font-size:14px;background:#fff7e0;border-left:5px solid var(--amarillo);padding:6px 10px;border-radius:6px}
+  .ejemplo{margin:0;font-size:14px;background:var(--ejemplo);border-left:5px solid var(--amarillo);padding:6px 10px;border-radius:6px}
   .oficial{margin:0;font-size:12px;color:var(--soft)}
   code.term{display:block;font-family:Consolas,"Courier New",monospace;font-size:13px;background:#1e1a2e;color:#9ff5c1;padding:6px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
   .zona-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-  .zona-tabs button{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 12px;background:#fff;cursor:pointer;box-shadow:var(--sombra)}
-  .zona-tabs button.on{background:var(--amarillo)}
+  .zona-tabs button{font:inherit;color:var(--ink);border:3px solid var(--borde);border-radius:12px;padding:6px 12px;background:var(--card);cursor:pointer;box-shadow:var(--sombra)}
+  .zona-tabs button.on{background:var(--amarillo);color:#2b2340}
   #pasoTxt{font-size:17px;min-height:52px}
   section{scroll-margin-top:170px}
   .oculto{display:none!important}
   footer{text-align:center;color:var(--soft);padding:30px 20px 50px;font-size:14px}
   .cuento{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-  .cuento div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px;text-align:center}
+  .cuento div{background:var(--card);border:2px solid var(--borde);border-radius:14px;padding:10px;text-align:center}
   .cuento .big{font-size:40px}
+
+  /* Botones flotantes: modo oscuro y volver arriba */
+  .boton-redondo{font:inherit;font-size:22px;width:48px;height:48px;border-radius:50%;border:3px solid var(--borde);background:var(--card);color:var(--ink);box-shadow:var(--sombra);cursor:pointer;display:grid;place-items:center;padding:0}
+  .boton-redondo:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+  #tema{position:absolute;top:14px;right:14px}
+  #arriba{position:fixed;right:18px;bottom:18px;z-index:10;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+  #arriba.visible{opacity:1;pointer-events:auto;transform:none}
+  @media (prefers-reduced-motion: reduce){#arriba{transition:none}}
+  /* Textos de color del dibujo de ramas, más claros en modo oscuro */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) svg [fill="#2b8a5a"]{fill:#5fd99a}
+    :root:not([data-theme="light"]) svg [fill="#7a4be0"]{fill:#b59bff}
+  }
+  :root[data-theme="dark"] svg [fill="#2b8a5a"]{fill:#5fd99a}
+  :root[data-theme="dark"] svg [fill="#7a4be0"]{fill:#b59bff}
+
+  /* Estilos para imprimir (para el salón de clases) */
+  @media print{
+    :root,:root[data-theme="dark"]{
+      --bg:#fff; --ink:#000; --soft:#444; --card:#fff; --sombra:none; --borde:#000;
+      --escena:#fff; --ejemplo:#fff; --linea:#999; --nombre:#000;
+      --p-verde:#fff; --p-amarillo:#fff; --p-rojo:#fff; --p-morado:#fff; --p-azul:#fff;
+      --cab1:#fff; --cab2:#fff; color-scheme:light;
+    }
+    body{font-size:12pt}
+    header{padding:10px 0;border-bottom:2px solid #000}
+    main{max-width:none;padding:0}
+    nav.indice,#pasos,#tema,#arriba{display:none!important}
+    .solo-pantalla{display:none!important}
+    .caja,.cmd{box-shadow:none;border-width:2px;break-inside:avoid}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    section{break-before:page}
+    section:first-of-type{break-before:auto}
+    h2{margin-top:10px}
+    code.term{background:#fff;color:#000;border:1px solid #000}
+    .cmd .nombre{color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    footer a::after{content:" (" attr(href) ")"}
+  }
 </style>
 </head>
 <body>
 
-<header>
+<header id="inicio">
+  <button id="tema" class="boton-redondo" type="button" aria-label="Cambiar a modo oscuro" title="Modo oscuro / claro">🌙</button>
   <h1>🐙 Git explicado para niños</h1>
   <p>Todos los comandos de la lista oficial de Git, explicados con dibujos y ejemplos de la vida diaria. ¡Si tienes 9 años (o 99), esto es para ti!</p>
 </header>
@@ -105,7 +192,7 @@
   </svg>
 </div>
 
-<div class="caja">
+<div class="caja solo-pantalla">
   <h3 style="margin-top:0">▶️ Mira un dibujo viajar paso a paso</h3>
   <div class="zona-tabs" id="pasos"></div>
   <p id="pasoTxt"></p>
@@ -158,6 +245,39 @@
   Hecho a partir de la lista oficial de comandos de <a href="https://git-scm.com/docs/git#_git_commands">git-scm.com/docs/git</a>.<br>
   Los ejemplos son simplificados para aprender. Para los detalles exactos escribe <code>git help nombre-del-comando</code>.
 </footer>
+
+<button id="arriba" class="boton-redondo" type="button" aria-label="Volver arriba" title="Volver arriba">⬆️</button>
+
+<script>
+// ===== Modo oscuro / claro =====
+// Sigue el modo del computador; si el niño aprieta el botón, se recuerda su elección.
+const raiz = document.documentElement;
+const botonTema = document.getElementById('tema');
+const oscuroSistema = window.matchMedia('(prefers-color-scheme: dark)');
+function guardarTema(t){ try { localStorage.setItem('tema', t); } catch(e){} }
+function esOscuro(){ const t = raiz.dataset.theme; return t ? t === 'dark' : oscuroSistema.matches; }
+function pintarBotonTema(){
+  const osc = esOscuro();
+  botonTema.textContent = osc ? '☀️' : '🌙';
+  botonTema.setAttribute('aria-label', osc ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+}
+pintarBotonTema();
+botonTema.addEventListener('click', () => {
+  const nuevo = esOscuro() ? 'light' : 'dark';
+  raiz.dataset.theme = nuevo; guardarTema(nuevo); pintarBotonTema();
+});
+oscuroSistema.addEventListener('change', pintarBotonTema);
+
+// ===== Botón volver arriba =====
+const botonArriba = document.getElementById('arriba');
+window.addEventListener('scroll', () => {
+  botonArriba.classList.toggle('visible', window.scrollY > 600);
+}, {passive:true});
+botonArriba.addEventListener('click', () => {
+  const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0, behavior: suave ? 'smooth' : 'auto'});
+});
+</script>
 
 <script>
 // ===== Animación de pasos =====
