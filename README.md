@@ -1,36 +1,36 @@
-# 🐙 Git explicado para niños
+# 🐙 Git explained for kids
 
-Una página web que explica **los 160 comandos** de la [lista oficial de Git](https://git-scm.com/docs/git#_git_commands) con dibujos, palabras sencillas y ejemplos que un niño de 9 años puede entender.
+A web page that explains **all 160 commands** in the [official Git list](https://git-scm.com/docs/git#_git_commands) with drawings, simple words and examples a 9-year-old can understand.
 
-### 👉 [Ver la página en vivo](https://mateosan423.github.io/git-usos/)
+### 👉 [View the live page](https://mateosan423.github.io/git-usos/)
 
-[![Captura de la página Git explicado para niños](captura.png)](https://mateosan423.github.io/git-usos/)
+[![Screenshot of the Git explained for kids page](captura.png)](https://mateosan423.github.io/git-usos/)
 
-También puedes descargar el repo y abrir `index.html` en tu navegador. No necesita instalar nada.
+You can also download the repo and open `index.html` in your browser. Nothing to install.
 
-## Incluye
+## What's included
 
-- Un diagrama de los 4 lugares de Git (mesa, cajita, álbum y nube)
-- Un recorrido paso a paso de add → commit → push → pull
-- Un dibujo de qué es una rama
-- Una tarjeta por comando: dibujo, explicación, ejemplo de la vida real, comando y descripción oficial
-- Un buscador
-- Ejercicios para practicar 🎮 en 3 dificultades, con estrellas ⭐ y una explicación en cada respuesta:
-  - 🟢 **Fácil:** elegir el comando correcto entre 3 opciones
-  - 🟡 **Media:** escribir el comando en una terminal de juguete (con pistas 💡)
-  - 🔴 **Difícil:** ordenar los pasos de una tarea y escribir comandos más avanzados (`switch -c`, `restore --staged`, `stash`, `revert`)
-- Idiomas 🌍: español, alemán e inglés (botones arriba a la izquierda). También puedes abrirla directo en un idioma con `?lang=de` o `?lang=en`
-- Modo oscuro 🌙 (sigue el de tu computador, o lo cambias con el botón de arriba a la derecha)
-- Botón para volver arriba ⬆️
-- Versión para imprimir 🖨️: sin botones ni buscador, con las tarjetas de 2 en 2 y cada sección en su propia hoja. Ideal para el salón de clases.
+- A diagram of Git's 4 places (desk, little box, album and cloud)
+- A step-by-step walkthrough of add → commit → push → pull
+- A drawing of what a branch is
+- One card per command: drawing, explanation, real-life example, command and official description
+- A search box
+- Practice exercises 🎮 in 3 difficulty levels, with stars ⭐ and an explanation for every answer:
+  - 🟢 **Easy:** choose the correct command from 3 options
+  - 🟡 **Medium:** type the command in a toy terminal (with hints 💡)
+  - 🔴 **Hard:** put the steps of a task in order and type more advanced commands (`switch -c`, `restore --staged`, `stash`, `revert`)
+- Languages 🌍: Spanish, German and English (buttons at the top left). You can also open it directly in a language with `?lang=de` or `?lang=en`
+- Dark mode 🌙 (follows your computer's setting, or change it with the button at the top right)
+- Back-to-top button ⬆️
+- Print version 🖨️: no buttons or search box, with cards two per row and each section on its own sheet. Ideal for the classroom.
 
-## Publicarla gratis con GitHub Pages
+## Publish it for free with GitHub Pages
 
-1. En GitHub, entra al repo y ve a **Settings → Pages**.
-2. En **Build and deployment**, elige **Deploy from a branch**.
-3. Escoge la rama `main` y la carpeta `/ (root)`, y aprieta **Save**.
-4. En uno o dos minutos la página queda en `https://mateosan423.github.io/git-usos/`.
+1. On GitHub, open the repo and go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select the `main` branch and the `/ (root)` folder, then click **Save**.
+4. In a minute or two the page will be at `https://mateosan423.github.io/git-usos/`.
 
-## Licencia
+## License
 
-[MIT](LICENSE): puedes usarla, copiarla y cambiarla libremente, solo mantén el aviso de autoría.
+[MIT](LICENSE): you can use, copy and modify it freely; just keep the copyright notice.
